@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You're Invited! — Wedding Invitation</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="hide-labels">
+  <main class="phone-frame" aria-label="iPhone 16 Wedding Invitation">
+    <div class="phone-notch" aria-hidden="true"></div>
+    <button id="music-toggle-btn" class="music-toggle-btn" type="button" aria-label="Mute music" aria-pressed="false" title="Toggle music">🔊</button>
+    <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+    <!-- ==================== SCREEN 0A: NAME GATE ==================== -->
+    <section id="gate-screen" class="screen gate-screen">
+      <div class="asset-badge">OPTIONAL BG: intro/bg-gate.png (393×852)</div>
+      <div class="gate-card">
+        <h1 class="gate-title">PRIVATE INVITATION</h1>
+        <p class="gate-sub">Enter your full name to unlock your wedding invitation.</p>
+        <form id="gate-form" style="display:flex; flex-direction:column; gap:10px;">
+          <label class="field-label">
+            Full Name
+            <input id="gate-name-input" class="field-input" type="text" placeholder="e.g., Bob Smith" autocomplete="name" />
+          </label>
+          <div id="gate-error" class="error-msg"></div>
+          <button class="gate-btn" type="submit">UNLOCK INVITATION</button>
+        </form>
+        <div class="asset-badge">DEMO GUEST: Bob Smith</div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 1: LOADING ==================== -->
+    <section id="loading-screen" class="screen loading-screen hidden">
+      <div class="asset-badge">OPTIONAL BG: intro/bg-loading.png (393×852)</div>
+      <h1 class="invite-title">YOU'RE INVITED!</h1>
+      <div class="envelope-stage">
+        <button id="envelope-btn" class="envelope-btn" type="button" aria-label="Tap envelope to open">
+          <div id="envelope-wrapper" class="envelope-wrapper bobbing"></div>
+          <span id="tap-prompt" class="tap-prompt">Tap to open</span>
+        </button>
+        <div id="envelope-badge" class="asset-badge">ASSET: envelope-closed.png (240×180)</div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 0B: BOY OR GIRL? ==================== -->
+    <section id="trainer-screen" class="screen trainer-screen hidden">
+      <div class="trainer-stage">
+        <div class="asset-badge">OPTIONAL GUIDE: intro/guide.png (e.g., Crowned Cat)</div>
+        <div class="dialogue-box" id="trainer-prompt" style="width:100%;">
+          Welcome, Bob! Before your wedding adventure begins... Are you a boy or a girl?
+        </div>
+        <div class="trainer-choices">
+          <button class="trainer-choice-btn" type="button" data-gender="boy">
+            <svg viewBox="0 0 80 88" width="76" height="84" role="img" aria-label="Boy trainer front placeholder">
+              <rect x="18" y="6" width="44" height="18" rx="6" fill="#dc2626" stroke="#111827" stroke-width="4"/>
+              <rect x="26" y="16" width="28" height="6" fill="#ffffff"/>
+              <rect x="22" y="24" width="36" height="24" rx="6" fill="#fde68a" stroke="#111827" stroke-width="4"/>
+              <rect x="30" y="33" width="5" height="6" fill="#111827"/>
+              <rect x="45" y="33" width="5" height="6" fill="#111827"/>
+              <rect x="18" y="48" width="44" height="34" rx="6" fill="#2563eb" stroke="#111827" stroke-width="4"/>
+            </svg>
+            <span class="trainer-choice-label">BOY</span>
+            <div class="asset-badge">boy-front.png</div>
+          </button>
+          <button class="trainer-choice-btn" type="button" data-gender="girl">
+            <svg viewBox="0 0 80 88" width="76" height="84" role="img" aria-label="Girl trainer front placeholder">
+              <rect x="18" y="6" width="44" height="18" rx="6" fill="#ec4899" stroke="#111827" stroke-width="4"/>
+              <rect x="26" y="16" width="28" height="6" fill="#ffffff"/>
+              <rect x="14" y="26" width="8" height="24" rx="3" fill="#78350f" stroke="#111827" stroke-width="3"/>
+              <rect x="58" y="26" width="8" height="24" rx="3" fill="#78350f" stroke="#111827" stroke-width="3"/>
+              <rect x="22" y="24" width="36" height="24" rx="6" fill="#fde68a" stroke="#111827" stroke-width="4"/>
+              <rect x="30" y="33" width="5" height="6" fill="#111827"/>
+              <rect x="45" y="33" width="5" height="6" fill="#111827"/>
+              <rect x="18" y="48" width="44" height="34" rx="6" fill="#10b981" stroke="#111827" stroke-width="4"/>
+            </svg>
+            <span class="trainer-choice-label">GIRL</span>
+            <div class="asset-badge">girl-front.png</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: BATTLE (OPENING ACT + TALL GRASS MINIGAME) ==================== -->
+    <section id="battle-screen" class="screen battle-screen hidden">
+      <div class="battle-arena">
+        <div class="asset-badge arena-bg-tag">ASSET: battle/bg-battle.png (360×440)</div>
+
+        <div class="arena-row top-row">
+          <div class="hp-plate">
+            <div class="hp-header">
+              <span id="wild-name">BULBASAUR</span>
+              <span id="wild-level">Lv.27</span>
+            </div>
+            <div class="hp-bar-track"><div id="wild-hp-bar" class="hp-bar-fill"></div></div>
+            <div class="asset-badge" style="margin-top:5px;">pokemon/*.png</div>
+          </div>
+          <div class="sprite-pad">
+            <div id="wild-sprite-box" class="sprite-box idle-bob-wild"></div>
+            <div class="grass-oval"></div>
+          </div>
+        </div>
+
+        <div class="arena-row bottom-row">
+          <div class="sprite-pad player-pad">
+            <div id="player-sprite-box" class="sprite-box"></div>
+            <div class="grass-oval player-oval"></div>
+          </div>
+          <div class="hp-plate player-hp-plate">
+            <div class="hp-header">
+              <span id="player-name">BOB</span>
+              <span>TRAINER</span>
+            </div>
+            <div class="hp-bar-track"><div id="player-hp-bar" class="hp-bar-fill"></div></div>
+            <div id="player-hp-sub" class="hp-sub">6/18 • NJ</div>
+            <div class="asset-badge" style="margin-top:4px;">boy|girl-back</div>
+          </div>
+        </div>
+
+        <!-- Live Poké Ball & Berry/Potion Item Actors (calibrated to Wild Pokémon top-right pad) -->
+        <div id="battle-flash-ring" class="battle-flash-ring" aria-hidden="true"></div>
+        <div id="battle-pokeball" class="battle-pokeball" aria-hidden="true"></div>
+        <div id="battle-stars" class="battle-stars" aria-hidden="true"></div>
+        <div id="battle-item-actor" class="battle-item-actor" aria-hidden="true"></div>
+        <div id="battle-fx-layer" class="battle-fx-layer" aria-hidden="true"></div>
+      </div>
+
+      <div class="battle-controls">
+        <div id="dialogue-box" class="dialogue-box">
+          A wild BULBASAUR appeared! What will BOB do?
+        </div>
+
+        <div class="move-grid">
+          <button id="move-btn-1" class="move-btn move-1" type="button">WHERE &amp; WHEN</button>
+          <button id="move-btn-2" class="move-btn move-2" type="button">HOW TO GET THERE</button>
+          <button id="move-btn-3" class="move-btn move-3" type="button">FAQs</button>
+          <button id="move-btn-4" class="move-btn move-4" type="button">RSVP</button>
+        </div>
+
+        <!-- Inline Bag Drawer for Tall Grass Battles -->
+        <div id="bag-drawer" class="bag-drawer hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:16px;">🎒 YOUR BAG</strong>
+            <button id="bag-close-btn" type="button" class="mini-btn" style="padding:4px 9px;">✕ Close</button>
+          </div>
+          <div id="bag-grid" class="bag-grid"></div>
+        </div>
+
+        <!-- Kahoot-Style Couple Trivia Drawer (triggered by FIGHT in Tall Grass) -->
+        <div id="trivia-drawer" class="trivia-drawer hidden">
+          <div class="trivia-top">
+            <div id="trivia-question" class="trivia-q">Question goes here...</div>
+            <button id="trivia-close-btn" type="button" class="trivia-close">✕</button>
+          </div>
+          <div id="trivia-grid" class="trivia-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BATTLE PAGES 1–4 ==================== -->
+    <section id="page-where-when" class="screen page-screen hidden">
+      <div class="page-header"><h2 class="page-title">📍 WHERE &amp; WHEN</h2></div>
+      <div class="page-scroll">
+        <details class="faq-item">
+          <summary style="align-items:flex-start;">
+            <span style="display:flex; flex-direction:column; gap:3px;">
+              <span style="font-size:17px; color:#1d4ed8; text-transform:uppercase;">Where &amp; When</span>
+              <span style="font-size:15px; color:#111827;">Friday, June 18, 2027 · 5:30 PM</span>
+              <span style="font-size:15px; color:#334155;">Grounds For Sculpture · Hamilton, NJ</span>
+            </span>
+          </summary>
+          <div class="faq-body">
+            <p><strong>80 Sculptors Way, Hamilton, NJ 08619</strong></p>
+            <p>You're welcome to arrive as early as you'd like to explore the sculpture garden. All guests get free admission to the entire grounds! The ceremony will be outdoors on a paved surface, followed by an indoor reception at the pavilion in Rat's Restaurant (a ~5-minute walk away) with access to an outdoor lily pond modeled after Monet's house in Giverny.</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+              <button class="mini-btn" type="button" data-download-ics="true">+ Add to Calendar</button>
+              <a class="mini-btn" href="https://www.google.com/maps/search/?api=1&query=Grounds+For+Sculpture+80+Sculptors+Way+Hamilton+NJ+08619" target="_blank" rel="noopener noreferrer">Open in Maps ↗</a>
+            </div>
+          </div>
+        </details>
+      </div>
+      <button class="return-btn" type="button" data-return-from="where-when">← Return to Battle</button>
+    </section>
+
+    <section id="page-how-to-get-there" class="screen page-screen hidden">
+      <div class="page-header"><h2 class="page-title">🚆 HOW TO GET THERE</h2></div>
+      <div class="page-scroll">
+        <div class="info-card">
+          <h3>From NYC</h3>
+          <ol style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:5px; font-size:16px; line-height:1.4; color:#1f2937;">
+            <li>Take the <strong>NJ Transit Northeast Corridor (NEC train)</strong> from <strong>New York Penn Station to Hamilton Station</strong> (~1 hr 10 min).</li>
+            <li>From Hamilton Station, take the <strong>Route 608 bus</strong> to Sculptors Way (~10 min) or a quick <strong>5-minute Lyft</strong> to Grounds for Sculpture.</li>
+          </ol>
+          <a class="mini-btn" href="https://www.njtransit.com/train-to" target="_blank" rel="noopener noreferrer">🚆 NJ Transit Schedules ↗</a>
+          <table class="train-table" aria-label="Reference NJ Transit NEC Friday schedule">
+            <thead>
+              <tr><th>Trip (NEC Line)</th><th>Window</th><th>Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>NY Penn → Hamilton</td><td>~2:30–4:00 PM</td><td>Arrives in time to explore or make 5:30 PM</td></tr>
+              <tr><td>Hamilton → NY Penn</td><td>~10:15–11:45 PM</td><td>Reception wraps ~10–11 PM</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:13px; color:#64748b;"><em>Exact June 18, 2027 train times will be verified closer to the wedding.</em></p>
+        </div>
+        <div class="info-card">
+          <h3>Share a Ride from Hamilton Station</h3>
+          <p>Because the ride from Hamilton Station to the venue is super short, we'll add a <strong>Train &amp; Ride-Share Coordinator</strong> so NYC guests on the same train can easily split rides together!</p>
+          <button class="mini-btn" type="button" data-toast="Ride-Share Coordination Board coming soon (tied to RSVP)!">🚗 Coordinate a Shared Ride</button>
+        </div>
+        <div class="info-card">
+          <h3>Driving</h3>
+          <p><strong>Free on-site parking</strong> is available right on the grounds (80 Sculptors Way, Hamilton, NJ 08619).</p>
+        </div>
+        <div class="info-card">
+          <h3>Flying In</h3>
+          <p>The closest airports are <strong>Newark Liberty International (EWR)</strong> and <strong>Philadelphia International Airport (PHL)</strong> for those who are planning to stay in NJ.</p>
+          <p><strong>If you're coming through NYC:</strong> We might suggest flying in on Thursday or early Friday, taking the train down to the venue on Friday, and heading back to NYC after the reception. But your travel plan is completely up to you!</p>
+        </div>
+      </div>
+      <button class="return-btn" type="button" data-return-from="how-to-get-there">← Return to Battle</button>
+    </section>
+
+    <section id="page-faqs" class="screen page-screen hidden">
+      <div class="page-header"><h2 class="page-title">❓ FAQs</h2></div>
+      <div class="page-scroll">
+        <details class="faq-item">
+          <summary>What is the dress code?</summary>
+          <div class="faq-body">
+            <p><strong>Summer garden cocktail.</strong> Take inspiration from Monet's many water lily works: colorful and airy spring / summer dresses and light-colored breathable fabrics for men. June in New York / New Jersey tends to be a little cooler at ~70 degrees.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>What time should I arrive?</summary>
+          <div class="faq-body">
+            <p>Please arrive by <strong>5:00 pm at the latest</strong>. The ceremony begins promptly at 5:30 and latecomers will not be admitted once it begins. Free admission to the sculpture garden is included during opening hours, so if you'd like to walk around and see all the works of art around, feel free to arrive sometime around 3:00 pm.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Are phones and cameras allowed during the ceremony?</summary>
+          <div class="faq-body">
+            <p>We would love everyone to feel relaxed and present for our celebration together. There will be an amazing photographer taking all photos and videos so you don't have to! Please keep cameras tucked away and phones on silent mode. Jacqueline has experienced one too many phones going off during the andante movements at classical music concerts!!</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>What happens if it rains?</summary>
+          <div class="faq-body">
+            <p>The ceremony will move indoors to the <strong>West Gallery</strong> right on the grounds.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Can I bring a plus-one or children?</summary>
+          <div class="faq-body">
+            <p>While we would love to accommodate everyone and see your cute little ones, we are keeping our wedding intentionally smaller, so every guest is invited individually by name. Thank you for understanding.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Where should I stay?</summary>
+          <div class="faq-body">
+            <p>Whether you'd rather stay in New York City or in New Jersey is completely up to you!</p>
+          </div>
+        </details>
+      </div>
+      <button class="return-btn" type="button" data-return-from="faqs">← Return to Battle</button>
+    </section>
+
+    <section id="page-rsvp" class="screen page-screen hidden">
+      <div class="page-header"><h2 class="page-title">✉️ RSVP</h2></div>
+      <form id="rsvp-form" class="page-scroll">
+        <div class="info-card">
+          <h3>Will you be joining us?</h3>
+          <p>Invitation for <strong id="rsvp-guest-name">Bob Smith</strong> (Individual Invite)</p>
+          <div class="rsvp-check-group">
+            <label id="rsvp-yes-label" class="check-option">
+              <input id="rsvp-yes" type="checkbox" />
+              <span>Yes! Count me in for June 18, 2027!</span>
+            </label>
+            <label id="rsvp-no-label" class="check-option">
+              <input id="rsvp-no" type="checkbox" />
+              <span>No, sadly I can't make it</span>
+            </label>
+          </div>
+          <p id="no-helper-note" style="display:none; color:#991b1b; font-weight:700; font-size:15px;">
+            You can skip the meal &amp; travel questions below—just scroll to the bottom and tap Submit!
+          </p>
+        </div>
+
+        <div id="attending-only-fields" class="attending-only" style="display:flex; flex-direction:column; gap:11px;">
+          <div class="info-card">
+            <h3>Meal &amp; Dietary</h3>
+            <label class="field-label">
+              Entrée Preference (Rat's Restaurant — TBD)
+              <select id="rsvp-meal" class="field-input">
+                <option value="">Select an entrée (placeholder)</option>
+                <option value="beef">Beef (Placeholder)</option>
+                <option value="fish">Fish (Placeholder)</option>
+                <option value="vegetarian">Vegetarian (Placeholder)</option>
+                <option value="vegan">Vegan (Placeholder)</option>
+              </select>
+            </label>
+            <label class="field-label">
+              Dietary Restrictions / Allergies
+              <input id="rsvp-dietary" class="field-input" type="text" placeholder="e.g., Nut allergy, gluten-free, none" />
+            </label>
+          </div>
+
+          <div class="info-card">
+            <h3>Travel &amp; Ride-Share</h3>
+            <label class="field-label">
+              How are you getting there?
+              <select id="rsvp-travel-mode" class="field-input">
+                <option value="">Select travel plan</option>
+                <option value="train">NJ Transit NEC Train (from NYC)</option>
+                <option value="driving">Driving (Free on-site parking)</option>
+                <option value="unsure">Not sure yet</option>
+              </select>
+            </label>
+
+            <div id="rsvp-train-share-box" class="train-share-box hidden">
+              <label class="field-label">
+                Preferred NEC Train Window
+                <select id="rsvp-train-window" class="field-input">
+                  <option value="early">Early Afternoon (explore sculpture garden!)</option>
+                  <option value="afternoon">Afternoon (arrive by ~5:00 PM)</option>
+                  <option value="unsure">Not sure yet</option>
+                </select>
+              </label>
+              <label style="display:flex; align-items:flex-start; gap:8px; font-size:14px; font-weight:700; color:#1e3a8a; cursor:pointer; line-height:1.35;">
+                <input id="rsvp-rideshare-optin" type="checkbox" style="width:18px; height:18px; margin-top:2px; accent-color:#2563eb; flex-shrink:0;" />
+                <span>Yes! Share my name &amp; contact on the private Wedding Valley Ride-Share Board so I can split a Hamilton Station Uber with other guests.</span>
+              </label>
+              <label class="field-label">
+                Best Contact for Ride-Share (Optional)
+                <input id="rsvp-rideshare-contact" class="field-input" type="text" placeholder="Phone or email to share with fellow riders" />
+              </label>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <h3>Fun Extras (Optional)</h3>
+            <label class="field-label">
+              Song Request
+              <input id="rsvp-song" class="field-input" type="text" placeholder="What gets you on the dance floor?" />
+            </label>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h3>Note for Jacqueline &amp; Andrew (Optional)</h3>
+          <textarea id="rsvp-note" class="field-input" rows="2" placeholder="Leave us a quick note!"></textarea>
+        </div>
+
+        <div id="rsvp-error" class="error-msg"></div>
+        <button class="submit-rsvp-btn" type="submit">SUBMIT RSVP</button>
+      </form>
+      <button class="return-btn" type="button" data-return-from="rsvp">← Return to Battle</button>
+    </section>
+
+    <!-- ==================== PRIZE: RSVP YES ==================== -->
+    <section id="page-prize-yes" class="screen capture-screen hidden">
+      <div class="page-scroll">
+        <div class="capture-arena">
+          <div class="capture-top-bar">
+            <div class="hp-plate" style="width: 58%;">
+              <div class="hp-header"><span id="capture-wild-name">BULBASAUR</span><span>Lv.27</span></div>
+              <div class="hp-bar-track"><div class="hp-bar-fill"></div></div>
+            </div>
+            <button id="replay-capture-btn" type="button" class="mini-btn" style="background:#ffffff; color:#111827;">↺ Replay</button>
+          </div>
+          <div class="capture-target-pad">
+            <div id="capture-pokemon-wrap" class="capture-pokemon-wrap"></div>
+            <div class="grass-oval"></div>
+          </div>
+          <div id="capture-flash-ring" class="capture-flash-ring" aria-hidden="true"></div>
+          <div id="pokeball-actor" class="pokeball-actor" aria-hidden="true"></div>
+          <div id="capture-stars" class="capture-stars" aria-hidden="true"></div>
+          <div id="capture-status" class="capture-status">BOB threw a Poké Ball!</div>
+        </div>
+
+        <div id="capture-bottom-panel" class="capture-bottom-panel waiting">
+          <div class="prize-card-box">
+            <div class="asset-badge">ASSET: cards/attending-card-01.png (600×840 • 5:7)</div>
+            <svg viewBox="0 0 220 308" width="160" height="224" role="img" aria-label="Vertical Pokemon Guest Prize Card placeholder">
+              <rect x="4" y="4" width="212" height="300" rx="14" fill="#fde047" stroke="#92400e" stroke-width="5"/>
+              <rect x="13" y="13" width="194" height="282" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="3"/>
+              <text x="24" y="34" font-size="12" font-weight="bold" fill="#78350f">WEDDING CARD</text>
+              <text x="196" y="34" text-anchor="end" font-size="12" font-weight="bold" fill="#b45309">HP 618</text>
+              <rect x="22" y="44" width="176" height="132" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+              <text id="prize-card-pokemon-label" x="110" y="106" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">BULBASAUR ART</text>
+              <text x="110" y="126" text-anchor="middle" font-size="12" fill="#b45309">(5:7 Trading Card)</text>
+              <rect x="22" y="188" width="176" height="10" rx="3" fill="#fde68a"/>
+              <text x="24" y="216" font-size="12" font-weight="bold" fill="#1e293b">FRI · JUNE 18 · 5:30 PM</text>
+              <rect x="22" y="226" width="160" height="8" rx="3" fill="#e5e7eb"/>
+              <rect x="22" y="242" width="142" height="8" rx="3" fill="#e5e7eb"/>
+              <rect x="22" y="264" width="176" height="18" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+              <text x="110" y="277" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">NEW JERSEY • RSVP YES</text>
+            </svg>
+            <button class="mini-btn" style="align-self:center; background:#ffffff; color:#111827;" type="button" data-toast="Prize card saved!">⬇ Save Card</button>
+          </div>
+          <div class="info-card">
+            <h3>What's Next: Explore Wedding Valley</h3>
+            <p>From here, visit the <strong>Museum Library</strong> for wedding info, shop our real <strong>Poké Mart Gift Registry</strong>, read Jacqueline &amp; Andrew's <strong>Pokédex story</strong>, and play <strong>Tall Grass Couple Trivia</strong> to collect all the cards!</p>
+          </div>
+        </div>
+      </div>
+      <button class="primary-town-btn" type="button" data-go="town-map">🗺 Enter Wedding Valley →</button>
+    </section>
+
+    <!-- ==================== PRIZE: RSVP NO ==================== -->
+    <section id="page-prize-no" class="screen page-screen hidden">
+      <div class="page-header"><h2 class="page-title">💚 WE'LL MISS YOU!</h2></div>
+      <div class="page-scroll">
+        <div class="info-card" style="align-items:center; text-align:center;">
+          <h3>Aw, we'll miss you!</h3>
+          <svg viewBox="0 0 160 110" width="150" height="104" role="img" aria-label="Bulbasaur vine heart placeholder">
+            <path d="M80 42 C80 20, 48 16, 48 38 C48 56, 80 72, 80 72 C80 72, 112 56, 112 38 C112 16, 80 20, 80 42 Z" fill="none" stroke="#16a34a" stroke-width="6" stroke-linecap="round"/>
+            <rect x="54" y="68" width="52" height="32" rx="10" fill="#4ade80" stroke="#14532d" stroke-width="4"/>
+            <rect x="66" y="79" width="7" height="7" fill="#14532d"/>
+            <rect x="87" y="79" width="7" height="7" fill="#14532d"/>
+          </svg>
+          <div class="asset-badge">ASSET: bulbasaur-vine-heart.png</div>
+          <p><strong>Love you so much. Here, take a Pokémon card.</strong></p>
+        </div>
+        <div class="prize-card-box decline-card">
+          <div class="asset-badge">ASSET: cards/decline-card-01.png (600×840 • 5:7)</div>
+          <svg viewBox="0 0 220 308" width="175" height="245" role="img" aria-label="Vertical Pokemon Decline Keepsake Card placeholder">
+            <rect x="4" y="4" width="212" height="300" rx="14" fill="#86efac" stroke="#166534" stroke-width="5"/>
+            <rect x="13" y="13" width="194" height="282" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="3"/>
+            <text x="24" y="34" font-size="13" font-weight="bold" fill="#166534">KEEPSAKE CARD</text>
+            <text x="196" y="34" text-anchor="end" font-size="13" font-weight="bold" fill="#15803d">♥ LOVE</text>
+            <rect x="22" y="44" width="176" height="136" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="3"/>
+            <text x="110" y="108" text-anchor="middle" font-size="15" font-weight="bold" fill="#166534">MISS YOU ART</text>
+            <text x="110" y="128" text-anchor="middle" font-size="13" fill="#15803d">(5:7 Trading Card)</text>
+            <rect x="22" y="194" width="176" height="10" rx="3" fill="#bbf7d0"/>
+            <rect x="22" y="214" width="150" height="8" rx="3" fill="#dcfce7"/>
+            <rect x="22" y="230" width="132" height="8" rx="3" fill="#dcfce7"/>
+            <rect x="22" y="262" width="176" height="20" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+            <text x="110" y="276" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">NO-RSVP EDITION</text>
+          </svg>
+          <button class="mini-btn" style="align-self:center; background:#ffffff; color:#111827;" type="button" data-toast="Keepsake card saved!">⬇ Save Card</button>
+        </div>
+      </div>
+      <button class="primary-town-btn" type="button" data-go="town-map">🗺 Visit Wedding Valley →</button>
+    </section>
+
+    <!-- ==================== SCREEN 3: STARDEW VALLEY–STYLE WEDDING TOWN MAP ==================== -->
+    <section id="screen-town-map" class="screen town-screen hidden">
+      <div class="town-header">
+        <h2 class="town-title-sdv">🏡 WEDDING VALLEY</h2>
+        <span id="town-card-count" class="town-badge">Cards: 0/4</span>
+      </div>
+
+      <div class="sdv-map-shell">
+        <div id="town-map-canvas" class="town-map-canvas">
+          <!-- Jacqueline's custom 180x280 Wedding Valley pixel art map (crisp nearest-neighbor 2x!) -->
+          <img class="sdv-map-img" src="assets/town/wedding-valley-map.png" alt="Wedding Valley Pixel Art Map" width="180" height="280" />
+
+          <div class="map-hint">Drag / WASD · Tap!</div>
+
+          <!-- Landmark 1: NW -> Library (Wedding Info) -->
+          <button class="map-building" type="button" data-building="town-library" data-bx="21" data-by="35" style="left:21%; top:25%; width:25%; height:17%;" aria-label="Library (Wedding Info)">
+            <span class="building-sign">LIBRARY<br /><span class="building-sub">(Wedding Info)</span></span>
+          </button>
+
+          <!-- Landmark 2: NE Mountains -> Train Station (How to Get There!) -->
+          <button class="map-building" type="button" data-building="town-station" data-bx="82" data-by="21" style="left:71%; top:11.5%; width:54%; height:16%;" aria-label="Train Station (How to Get There)">
+            <span class="building-sign">TRAIN STATION<br /><span class="building-sub">(How to Get There)</span></span>
+          </button>
+
+          <!-- Landmark 3: Town Center -> Poké Mart (Real Gift Registry!) -->
+          <button class="map-building" type="button" data-building="town-pokemart" data-bx="56" data-by="51" style="left:52%; top:43%; width:27%; height:13%;" aria-label="Poké Mart">
+            <span class="building-sign">POKÉ MART</span>
+          </button>
+
+          <!-- Landmark 4: SW Forest Clearing -> Tall Grass (Blinking Encounter + Kahoot Trivia!) -->
+          <button class="map-building" type="button" data-building="tall-grass" data-bx="22" data-by="62" style="left:22%; top:61%; width:28%; height:18%;" aria-label="Tall Grass">
+            <span class="building-sign">TALL GRASS</span>
+          </button>
+
+          <!-- Landmark 5: SE -> Museum (Walkable Interior + Pokédex!) -->
+          <button class="map-building" type="button" data-building="museum-interior" data-bx="76" data-by="70" style="left:76%; top:62%; width:31%; height:14%;" aria-label="Museum">
+            <span class="building-sign">MUSEUM</span>
+          </button>
+
+          <!-- Walkable Player Character -->
+          <div id="overworld-player" class="overworld-player" aria-label="Walkable player sprite"></div>
+        </div>
+        <!-- Stardew Parchment Scroll Ribbon -->
+        <div class="sdv-scroll-banner">Wedding Valley</div>
+      </div>
+
+      <div class="town-footer-bar">
+        <button class="sdv-btn" type="button" data-go="town-album">🃏 Card Album</button>
+        <button class="sdv-btn" type="button" data-go="rsvp">✎ Edit RSVP</button>
+      </div>
+    </section>
+
+    <!-- ==================== TOWN SUB-SCREEN A: LIBRARY (WEDDING INFO) ==================== -->
+    <section id="screen-town-library" class="screen page-screen hidden">
+      <div class="page-header"><h2 class="page-title">📚 LIBRARY<br /><span style="font-size:15px; font-weight:700; color:#475569;">(Wedding Info)</span></h2></div>
+      <div class="page-scroll">
+        <details class="faq-item">
+          <summary style="align-items:flex-start;">
+            <span style="display:flex; flex-direction:column; gap:3px;">
+              <span style="font-size:17px; color:#1d4ed8; text-transform:uppercase;">Where &amp; When</span>
+              <span style="font-size:15px; color:#111827;">Friday, June 18, 2027 · 5:30 PM</span>
+              <span style="font-size:15px; color:#334155;">Grounds For Sculpture · Hamilton, NJ</span>
+            </span>
+          </summary>
+          <div class="faq-body">
+            <p><strong>80 Sculptors Way, Hamilton, NJ 08619</strong></p>
+            <p>You're welcome to arrive as early as you'd like to explore the sculpture garden. All guests get free admission to the entire grounds! The ceremony will be outdoors on a paved surface, followed by an indoor reception at the pavilion in Rat's Restaurant (a ~5-minute walk away) with access to an outdoor lily pond modeled after Monet's house in Giverny.</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+              <button class="mini-btn" type="button" data-download-ics="true">+ Add to Calendar</button>
+              <a class="mini-btn" href="https://www.google.com/maps/search/?api=1&query=Grounds+For+Sculpture+80+Sculptors+Way+Hamilton+NJ+08619" target="_blank" rel="noopener noreferrer">Open Maps ↗</a>
+            </div>
+          </div>
+        </details>
+
+        <div class="info-card" style="gap:8px;">
+          <h3>FAQs</h3>
+          <details class="faq-item">
+            <summary>What is the dress code?</summary>
+            <div class="faq-body">
+              <p><strong>Summer garden cocktail.</strong> Take inspiration from Monet's many water lily works: colorful and airy spring / summer dresses and light-colored breathable fabrics for men. June in New York / New Jersey tends to be a little cooler at ~70 degrees.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>What time should I arrive?</summary>
+            <div class="faq-body">
+              <p>Please arrive by <strong>5:00 pm at the latest</strong>. The ceremony begins promptly at 5:30 and latecomers will not be admitted once it begins. Free admission to the sculpture garden is included during opening hours, so if you'd like to walk around and see all the works of art around, feel free to arrive sometime around 3:00 pm.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Are phones and cameras allowed during the ceremony?</summary>
+            <div class="faq-body">
+              <p>We would love everyone to feel relaxed and present for our celebration together. There will be an amazing photographer taking all photos and videos so you don't have to! Please keep cameras tucked away and phones on silent mode. Jacqueline has experienced one too many phones going off during the andante movements at classical music concerts!!</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>What happens if it rains?</summary>
+            <div class="faq-body">
+              <p>The ceremony will move indoors to the <strong>West Gallery</strong> right on the grounds.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Can I bring a plus-one or children?</summary>
+            <div class="faq-body">
+              <p>While we would love to accommodate everyone and see your cute little ones, we are keeping our wedding intentionally smaller, so every guest is invited individually by name. Thank you for understanding.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Where should I stay?</summary>
+            <div class="faq-body">
+              <p>Whether you'd rather stay in New York City or in New Jersey is completely up to you! Tap on the train ticket below for more on travel.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="ticket-cta-wrap">
+          <div class="ticket-cta-label">Need travel &amp; train info?</div>
+          <button class="train-ticket-btn" type="button" data-go="town-station">
+            <span class="ticket-main">
+              <span class="ticket-kicker">ADMIT ONE · EXPRESS PASS</span>
+              <span class="ticket-title">🚆 Go to Train Station →</span>
+            </span>
+            <span class="ticket-stub">
+              <span>NEC</span>
+              <span>06/18</span>
+            </span>
+          </button>
+        </div>
+      </div>
+      <button class="return-btn" type="button" data-go="town-map">← Back to Wedding Valley</button>
+    </section>
+
+    <!-- ==================== TOWN SUB-SCREEN A2: TRAIN STATION (HOW TO GET THERE) ==================== -->
+    <section id="screen-town-station" class="screen page-screen hidden">
+      <div class="page-header"><h2 class="page-title">🚆 TRAIN STATION<br /><span style="font-size:15px; font-weight:700; color:#475569;">(How to Get There)</span></h2></div>
+      <div class="page-scroll">
+        <div class="info-card">
+          <h3>From NYC</h3>
+          <ol style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:5px; font-size:16px; line-height:1.4; color:#1f2937;">
+            <li>Take the <strong>NJ Transit Northeast Corridor (NEC train)</strong> from <strong>New York Penn Station to Hamilton Station</strong> (~1 hr 10 min).</li>
+            <li>From Hamilton Station, take the <strong>Route 608 bus</strong> to Sculptors Way (~10 min) or a quick <strong>5-minute Lyft</strong> to Grounds for Sculpture.</li>
+          </ol>
+          <a class="mini-btn" href="https://www.njtransit.com/train-to" target="_blank" rel="noopener noreferrer">🚆 NJ Transit Schedules ↗</a>
+          <table class="train-table" aria-label="Reference NJ Transit NEC Friday schedule">
+            <thead>
+              <tr><th>Trip (NEC Line)</th><th>Window</th><th>Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>NY Penn → Hamilton</td><td>~2:30–4:00 PM</td><td>Arrives in time to explore or make 5:30 PM</td></tr>
+              <tr><td>Hamilton → NY Penn</td><td>~10:15–11:45 PM</td><td>Reception wraps ~10–11 PM</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:13px; color:#64748b;"><em>Exact June 18, 2027 train times will be verified closer to the wedding.</em></p>
+        </div>
+        <div class="info-card">
+          <h3>Share a Ride from Hamilton Station</h3>
+          <p>Because the ride from Hamilton Station to the venue is super short, we'll add a <strong>Train &amp; Ride-Share Coordinator</strong> so NYC guests on the same train can easily split rides together!</p>
+          <button class="mini-btn" type="button" data-toast="Ride-Share Coordination Board coming soon (tied to RSVP)!">🚗 Coordinate a Shared Ride</button>
+        </div>
+        <div class="info-card">
+          <h3>Driving</h3>
+          <p><strong>Free on-site parking</strong> is available right on the grounds (80 Sculptors Way, Hamilton, NJ 08619).</p>
+        </div>
+        <div class="info-card">
+          <h3>Flying In</h3>
+          <p>The closest airports are <strong>Newark Liberty International (EWR)</strong> and <strong>Philadelphia International Airport (PHL)</strong> for those who are planning to stay in NJ.</p>
+          <p><strong>If you're coming through NYC:</strong> We might suggest flying in on Thursday or early Friday, taking the train down to the venue on Friday, and heading back to NYC after the reception. But your travel plan is completely up to you!</p>
+        </div>
+      </div>
+      <button class="return-btn" type="button" data-go="town-map">← Back to Wedding Valley</button>
+    </section>
+
+    <!-- ==================== TOWN SUB-SCREEN B: WALKABLE IN-GAME POKÉ MART INTERIOR ==================== -->
+    <section id="screen-town-pokemart" class="screen pokemart-screen hidden">
+      <div id="mart-room" class="mart-room">
+        <!-- Classic GBA Poké Mart interior (144x160 full-bleed pixel-exact tileset, no black corners/borders) -->
+        <img class="mart-interior-img" src="assets/town/pokemart-interior.png" alt="Poké Mart Interior" width="144" height="160" />
+
+        <!-- Interactive Poké Mart Hotspots: Cashier (transparent tap), 2 Middle Soda Fridges, Potion Shelves -->
+        <button class="room-hotspot" type="button" style="left:28%; top:34%; width:18%; height:18%;"
+          data-room="mart" data-wx="51" data-wy="39"
+          data-speaker="POKÉ MART CLERK"
+          data-text="&quot;Welcome to the Poké Mart! Your presence on June 18 is the greatest gift. If you'd like to celebrate Jacqueline &amp; Andrew with a gift, tap my bubble above to visit our registry. The password is starfruit.&quot;"
+          aria-label="Talk to Poké Mart clerk">
+        </button>
+
+        <button class="room-hotspot" type="button" style="left:55.5%; top:12%; width:22.5%; height:14.5%;"
+          data-room="mart" data-wx="55.5" data-wy="25"
+          data-speaker="COLD DRINKS &amp; SNACKS"
+          data-text="Fresh Water, Soda Pop, and Lemonade. Rumor has it there will be much better drinks and unlimited wine at Grounds for Sculpture…"
+          aria-label="Inspect soda machines">
+          <span class="hotspot-ping ping-outside-bottom">?</span>
+        </button>
+
+        <button class="room-hotspot" type="button" style="left:78%; top:63%; width:23%; height:34%;"
+          data-room="mart" data-wx="59.5" data-wy="63"
+          data-speaker="POKÉ MART SHELVES"
+          data-text="Rows of Poké Balls, Potions, and Repels. A tiny sticky note reads: 'It's dangerous to go alone…great and terrible mysteries lie in wait among the tall grass.'"
+          aria-label="Inspect Poké Mart item shelves">
+          <span class="hotspot-ping ping-outside-top">?</span>
+        </button>
+
+        <a id="registry-cta-link" class="mart-cashier-bubble" href="https://www.myregistry.com/giftlist/jacquelineandandrew" target="_blank" rel="noopener noreferrer">
+          <span>Visit Our Registry ↗</span>
+          <span class="mart-bubble-pw">(password: starfruit)</span>
+        </a>
+        <div id="mart-player-stand" class="mart-player-stand" aria-label="Walkable player inside Poké Mart"></div>
+      </div>
+
+      <div class="mart-rpg-panel">
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <div id="mart-rpg-speaker" class="mart-rpg-speaker">POKÉ MART CLERK</div>
+          <p id="mart-rpg-text" class="mart-rpg-text">
+            "Welcome to the Poké Mart! Your presence on June 18 is the greatest gift. If you'd like to celebrate Jacqueline &amp; Andrew with a gift, tap my bubble above to visit our registry. The password is starfruit."
+          </p>
+        </div>
+        <div class="mart-rpg-actions">
+          <button id="copy-registry-btn" class="mini-btn" style="flex:1; justify-content:center;" type="button">Copy Link</button>
+          <button class="return-btn" style="flex:1.4; padding:8px 10px;" type="button" data-go="town-map">← Wedding Valley</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TOWN SUB-SCREEN C1: WALKABLE STARDEW MUSEUM INTERIOR ==================== -->
+    <section id="screen-museum-interior" class="screen museum-screen hidden">
+      <div id="museum-room" class="museum-room">
+        <!-- Jacqueline's custom 180x200 Stardew Museum Interior pixel art (crisp 2x!) -->
+        <img class="museum-interior-img" src="assets/town/museum-interior.png" alt="Wedding Museum Interior" width="180" height="200" />
+
+        <!-- Interactive Museum Tap-to-Inspect Hotspots -->
+        <button class="room-hotspot" type="button" style="left:19%; top:19%; width:35%; height:22%;"
+          data-room="museum" data-wx="22" data-wy="35"
+          data-speaker="DUSTY BOOKSHELF"
+          data-text="It's crammed full, but you make out Grapes of Wrath, Frankenstein, The Brothers Karamazov, Beware of Pity, The Hunger Games, East of Eden, and the Stardew Valley Cookbook. Someone bookmarked the recipe for Lucky Lunch."
+          aria-label="Inspect dusty bookshelf">
+          <span class="hotspot-ping">?</span>
+        </button>
+
+        <button class="room-hotspot" type="button" style="left:20.5%; top:60%; width:18%; height:39%;"
+          data-room="museum" data-wx="35" data-wy="60"
+          data-speaker="ARTIFACT DISPLAY (WEST)"
+          data-text="A green Junimo plush, a Slowpoke squishmallow, and two of the &quot;same&quot; Totoro figurines (is this the greed they talk about in the Bible…?)"
+          aria-label="Inspect west artifact display">
+          <span class="hotspot-ping ping-outside-top">?</span>
+        </button>
+
+        <button class="room-hotspot" type="button" style="left:80.5%; top:71%; width:19%; height:20%;"
+          data-room="museum" data-wx="64" data-wy="71"
+          data-speaker="ARTIFACT DISPLAY (EAST)"
+          data-text="A Prismatic Shard! How'd that get in here? You're unable to see anything else, due to its shining glory."
+          aria-label="Inspect east artifact display">
+          <span class="hotspot-ping ping-outside-top">?</span>
+        </button>
+
+        <!-- Center Lectern GuestPictoChat Composer Button -->
+        <button id="lectern-guestbook-btn" class="lectern-guestbook-btn" type="button" style="left:49.5%; top:25%; width:13%; height:14%;" aria-label="Sign the GuestPictoChat!">
+          <span class="lectern-tag">Sign the GuestPictoChat!</span>
+        </button>
+
+        <!-- Right Standing Corkboard Bulletin Board Button -->
+        <button id="bulletin-board-btn" class="bulletin-board-btn" type="button" style="left:78.5%; top:19.5%; width:32%; height:25%;" aria-label="Open Guest Bulletin Board">
+          <span class="hotspot-ping">?</span>
+        </button>
+
+        <!-- Glowing Pokédex lying on the Museum floor to pick up! -->
+        <button id="floor-pokedex-btn" class="floor-pokedex-btn" type="button" aria-label="Pick up Pokédex on the floor">
+          <span class="floor-pokedex-glow">
+            <img class="floor-pokedex-sprite" src="assets/town/floor-pokedex.png" alt="Pokédex" width="22" height="32" style="width:22px; height:32px;" />
+          </span>
+          <span class="floor-pokedex-tag">Pick up Pokédex!</span>
+        </button>
+
+        <!-- Walkable Player Sprite inside Museum -->
+        <div id="museum-player" class="museum-player" aria-label="Player inside Museum"></div>
+      </div>
+
+      <div class="museum-rpg-panel">
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <div id="museum-rpg-speaker" class="mart-rpg-speaker" style="color:#7c2d12;">WEDDING MUSEUM</div>
+          <p id="museum-rpg-text" class="mart-rpg-text" style="color:#451a03;">
+            "Welcome to the Museum! Walk around, inspect the exhibits, and pick up the glowing Pokédex on the floor to browse Jacqueline &amp; Andrew's photos &amp; story!"
+          </p>
+        </div>
+        <button class="sdv-btn" type="button" data-go="town-map">← Exit to Wedding Valley</button>
+      </div>
+    </section>
+
+    <!-- ==================== TOWN SUB-SCREEN C2: POKÉDEX (LOOPING FRAMED GALLERY) ==================== -->
+    <section id="screen-town-pokedex" class="screen page-screen hidden">
+      <div class="page-header"><h2 class="page-title">📖 POKÉDEX #0618</h2></div>
+      <div class="page-scroll">
+        <div class="gallery-card">
+          <div id="gallery-frame" class="gallery-frame frame-stardew">
+            <div id="gallery-viewport" class="gallery-viewport"></div>
+          </div>
+
+          <div id="gallery-caption" class="gallery-caption">Photo 1/7 — Amherst College Days</div>
+
+          <div class="gallery-nav">
+            <button id="gallery-prev" class="gallery-arrow-btn" type="button" aria-label="Previous photo">◀ Prev</button>
+            <div id="gallery-dots" class="gallery-dots"></div>
+            <button id="gallery-next" class="gallery-arrow-btn" type="button" aria-label="Next photo">Next ▶</button>
+          </div>
+
+          <p style="font-weight:700; color:#dc2626; font-size:15px;">♥♥♥♥♥♥♥♥♥♥ 10 / 10 HEARTS</p>
+        </div>
+
+        <div class="info-card">
+          <h3>Pokédex Entry #0618</h3>
+          <p>
+            <strong>Type:</strong> Grass / Fairy<br />
+            <strong>First Encounter:</strong> Amherst College<br />
+            <strong>Held Item:</strong> Five-Leaf Clover<br />
+            <strong>Signature Move:</strong> Clover Grind (10000% crit rate)
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>How We Met</h3>
+          <p>At Amherst College in 2019, Day 3 of freshman orientation, Jacqueline said hi to Andrew.</p>
+        </div>
+        <div class="info-card">
+          <h3>The Proposal</h3>
+          <p>In spring of 2025, Jacqueline made a late New Year's resolution to find a four-leaf clover in the wild, having never seen one in real life. They spent afternoons at parks crouched over clover beds, and over time actually collected a small handful. Andrew remarked that if four-leafs are this hard to find, five-leafs must be damn near impossible to.</p>
+          <p>Then one weekend in June, in Spy Pond Park in Arlington, Massachusetts, they were on their usual four-leaf clover grind when Andrew suddenly said, <em>"Oh? Wait... I think I found it."</em> He held up a little five-leaf clover with heart-shaped leaves, and then he said, <em>"I think I have to do this now,"</em> got on one knee, and pulled out a ring.</p>
+        </div>
+      </div>
+      <div class="town-footer-bar">
+        <button class="return-btn" type="button" data-go="museum-interior">← Museum</button>
+        <button class="return-btn" style="background:#ffffff;" type="button" data-go="town-map">🏡 Valley</button>
+      </div>
+    </section>
+
+    <!-- ==================== TOWN SUB-SCREEN D: CARD ALBUM ==================== -->
+    <section id="screen-town-album" class="screen page-screen hidden">
+      <div class="page-header" style="align-items:flex-end; padding-bottom:0;">
+        <h2 class="page-title" style="padding-bottom:8px;">🃏 CARD ALBUM</h2>
+        <img src="assets/items/album-trinkets.png" alt="Poké Balls, Poké Doll, Potion and Repel" width="116" height="76" style="width:116px; height:76px; display:block; image-rendering:pixelated; flex-shrink:0; margin-bottom:-2px;" />
+      </div>
+      <div class="page-scroll">
+        <div class="info-card">
+          <h3>Your Collection</h3>
+          <p id="album-summary">Answer couple trivia in Tall Grass to catch every Pokémon card!</p>
+        </div>
+        <div id="album-grid" class="album-grid"></div>
+      </div>
+      <button class="return-btn" type="button" data-go="town-map">← Back to Wedding Valley</button>
+    </section>
+
+    <!-- Exquisite Painting Framed Modal (Museum) -->
+    <div id="painting-modal" class="painting-modal hidden" role="dialog" aria-modal="true" aria-label="Exquisite Painting">
+      <div class="painting-frame-card">
+        <div class="painting-canvas">
+          <svg viewBox="0 0 180 110" width="160" height="96" aria-hidden="true">
+            <rect x="6" y="6" width="168" height="98" rx="6" fill="#fef3c7" stroke="#78350f" stroke-width="3"/>
+            <circle cx="64" cy="54" r="22" fill="#fb923c" stroke="#451a03" stroke-width="3"/>
+            <polygon points="46,38 54,20 64,34" fill="#fb923c" stroke="#451a03" stroke-width="3"/>
+            <polygon points="68,34 78,20 82,38" fill="#1e293b" stroke="#451a03" stroke-width="3"/>
+            <circle cx="116" cy="52" r="24" fill="#e2e8f0" stroke="#451a03" stroke-width="3"/>
+            <polygon points="98,34 106,16 116,30" fill="#cbd5e1" stroke="#451a03" stroke-width="3"/>
+            <polygon points="118,30 128,16 134,34" fill="#cbd5e1" stroke="#451a03" stroke-width="3"/>
+          </svg>
+          <div class="asset-badge">ASSET: exquisite-painting.png</div>
+        </div>
+        <div class="painting-plaque">
+          <h4>Exquisite Painting</h4>
+          <p>A portrait of a calico and Siberian cat. Undisclosed sources suggest it was painted by Michaelangelo to foretell the coming of two legendary animals.</p>
+        </div>
+      </div>
+      <div class="painting-hint">Tap outside the painting to return to the Museum</div>
+    </div>
+
+    <!-- GuestPictoChat Guest Book Modal (Museum Lectern) -->
+    <div id="guestbook-modal" class="guestbook-modal hidden" role="dialog" aria-modal="true" aria-labelledby="picto-modal-title">
+      <div class="picto-card-modal">
+        <div class="picto-modal-header">
+          <h3 id="picto-modal-title" class="picto-modal-title">GuestPictoChat</h3>
+          <button id="guestbook-close-btn" class="picto-close-btn" type="button" aria-label="Close GuestPictoChat">✕</button>
+        </div>
+
+        <div class="picto-modal-body">
+          <!-- Drawing Canvas & Tools -->
+          <div class="picto-composer">
+            <div id="picto-canvas-wrap" class="picto-canvas-wrap">
+              <canvas id="picto-canvas" class="picto-canvas" width="140" height="80" aria-label="GuestPictoChat drawing canvas"></canvas>
+              <div class="picto-card-guides" aria-hidden="true"></div>
+              <textarea id="picto-message" class="picto-card-text-overlay" maxlength="200" placeholder="Tap to write on card..." aria-label="Write a note on the card"></textarea>
+            </div>
+
+            <div class="picto-toolbar" role="toolbar" aria-label="Drawing tools">
+              <div class="picto-tool-group">
+                <button id="picto-tool-pen" class="picto-tool-btn active" type="button" aria-pressed="true" title="Pen">Pen</button>
+                <button id="picto-tool-bucket" class="picto-tool-btn" type="button" aria-pressed="false" title="Paint Bucket (Fill)">Bucket</button>
+                <button id="picto-tool-text" class="picto-tool-btn" type="button" aria-pressed="false" title="Text">Text</button>
+                <button id="picto-tool-eraser" class="picto-tool-btn" type="button" aria-pressed="false" title="Eraser">Erase</button>
+              </div>
+              <div class="picto-size-group" role="group" aria-label="Brush size">
+                <button class="picto-size-btn active" type="button" data-picto-size="1" aria-label="Brush size 1">1px</button>
+                <button class="picto-size-btn" type="button" data-picto-size="2" aria-label="Brush size 2">2px</button>
+                <button class="picto-size-btn" type="button" data-picto-size="3" aria-label="Brush size 3">3px</button>
+              </div>
+              <div class="picto-action-group">
+                <button id="picto-undo-btn" class="picto-action-btn" type="button" title="Undo">Undo</button>
+                <button id="picto-clear-btn" class="picto-action-btn" type="button" title="Clear canvas">Clear</button>
+              </div>
+            </div>
+
+            <div class="picto-color-picker" aria-label="Color picker">
+              <div id="picto-sv-box" class="picto-sv-box" role="slider" aria-label="Color shade and saturation">
+                <div id="picto-sv-knob" class="picto-picker-knob"></div>
+              </div>
+              <div id="picto-hue-bar" class="picto-hue-bar" role="slider" aria-label="Hue">
+                <div id="picto-hue-knob" class="picto-picker-knob picto-hue-knob"></div>
+              </div>
+              <div id="picto-history-row" class="picto-history-row" role="group" aria-label="Recent color history"></div>
+            </div>
+          </div>
+
+          <!-- Message & Submit -->
+          <div class="picto-message-section">
+            <div class="picto-message-footer">
+              <span id="picto-char-count" class="picto-char-count">0 / 200</span>
+              <button id="picto-submit-btn" class="picto-submit-btn" type="button">Sign GuestPictoChat!</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== ANIMAL CROSSING–STYLE GUEST BULLETIN BOARD MODAL ==================== -->
+    <div id="bulletin-modal" class="bulletin-modal hidden" role="dialog" aria-modal="true" aria-labelledby="bulletin-modal-title">
+      <div class="bulletin-board-frame">
+        <div class="bulletin-modal-header">
+          <div>
+            <h3 id="bulletin-modal-title" class="bulletin-modal-title">Guest Bulletin Board</h3>
+            <span id="bulletin-count-label" class="bulletin-count-label">0 pinned cards</span>
+          </div>
+          <div class="bulletin-header-actions">
+            <button id="bulletin-sign-btn" class="bulletin-sign-btn" type="button">+ Sign Card</button>
+            <button id="bulletin-close-btn" class="picto-close-btn" type="button" aria-label="Close Bulletin Board">✕</button>
+          </div>
+        </div>
+        <div id="bulletin-corkboard" class="bulletin-corkboard">
+          <div id="bulletin-grid" class="bulletin-grid"></div>
+        </div>
+      </div>
+      <div id="bulletin-zoom-overlay" class="bulletin-zoom-overlay hidden" aria-hidden="true">
+        <div id="bulletin-zoom-card" class="bulletin-zoom-card"></div>
+        <span class="bulletin-zoom-hint">Tap anywhere to return to board</span>
+      </div>
+    </div>
+
+    <!-- Transitions: Classic Blinking Encounter Flash (Tall Grass) + Soft Fade (All Buildings) -->
+    <div id="encounter-overlay" class="encounter-overlay" aria-hidden="true"><div class="encounter-flash"></div></div>
+    <div id="scene-transition" class="scene-transition" aria-hidden="true"></div>
+    <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
