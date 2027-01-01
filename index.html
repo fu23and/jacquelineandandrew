@@ -145,6 +145,12 @@ body.hide-labels .asset-badge { display: none; }
 }
 .trainer-choice-btn:hover { background: #fef9c3; }
 .trainer-choice-label { font-size: 19px; font-weight: 700; color: #111827; letter-spacing: 1px; }
+.trainer-choice-sprite {
+  height: 96px; display: flex; align-items: flex-end; justify-content: center;
+}
+.trainer-overworld-img {
+  display: block; image-rendering: pixelated; image-rendering: crisp-edges;
+}
 
 /* ==================== LOADING SCREEN ==================== */
 .loading-screen { align-items: center; justify-content: center; padding: 20px 18px 36px; gap: 24px; }
@@ -1424,10 +1430,578 @@ body.hide-labels .asset-badge { display: none; }
 }
 .toast-banner.show { opacity: 1; }
 
+/* ==================== BASE RULES FOR DESKTOP HOOKS & RSVP EMAIL (< 820px) ==================== */
+.desktop-topbar,
+.town-desktop-directory,
+.desktop-room-shortcuts,
+.desktop-walk-tip {
+  display: none;
+}
+
+.pokedex-story-col {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.rsvp-email-field {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 2px dashed #cbd5e1;
+}
+
+.field-hint {
+  font-size: 13px;
+  font-weight: 400;
+  color: #475569;
+  line-height: 1.3;
+}
+
+.rsvp-confirm-note,
+.info-card p.rsvp-confirm-note {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #15803d;
+  background: #dcfce7;
+  border: 2px solid #16a34a;
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+
+.rsvp-confirm-note.hidden,
+.info-card p.rsvp-confirm-note.hidden {
+  display: none;
+}
+
+/* ==================== RESPONSIVE LAPTOP & DESKTOP LAYOUT (>= 820px) ==================== */
+@media (min-width: 820px) {
+  /* 1. Frameless App Shell & Slim Top Bar */
+  body {
+    padding: 0;
+    background: #eef6ff;
+  }
+
+  .phone-frame {
+    max-width: none;
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    aspect-ratio: auto;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .phone-notch {
+    display: none;
+  }
+
+  .desktop-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: 48px;
+    padding: 0 16px;
+    background: rgba(255, 255, 255, 0.94);
+    border-bottom: 3px solid #1e293b;
+    flex-shrink: 0;
+    z-index: 40;
+  }
+
+  .desktop-brand {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    color: #0f172a;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    flex: 1;
+    min-width: 0;
+    justify-content: center;
+    justify-content: safe center;
+    padding: 3px 2px;
+  }
+  .desktop-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .desktop-nav.hidden {
+    display: none;
+  }
+
+  .desktop-nav-pill {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 8px;
+    border: 2px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
+  }
+  .desktop-nav-pill:hover {
+    background: #fef9c3;
+    border-color: #0f172a;
+    color: #0f172a;
+  }
+  .desktop-nav-pill.active {
+    background: #fde047;
+    border-color: #0f172a;
+    color: #0f172a;
+    box-shadow: 0 2px 0 #0f172a;
+  }
+  .desktop-nav-pill.hidden {
+    display: none;
+  }
+
+  .desktop-topbar-spacer {
+    width: 38px;
+    flex-shrink: 0;
+  }
+
+  .music-toggle-btn {
+    top: 10px;
+    right: 16px;
+    z-index: 55;
+  }
+
+  .screen.hidden,
+  .town-screen.hidden,
+  .museum-screen.hidden,
+  .pokemart-screen.hidden,
+  .battle-screen.hidden,
+  .capture-screen.hidden,
+  .page-screen.hidden {
+    display: none !important;
+  }
+
+  /* 2. Intro Screens (#gate-screen, #loading-screen, #trainer-screen) */
+  .gate-card {
+    max-width: 460px;
+    padding: 26px 28px;
+    gap: 14px;
+  }
+  .gate-title {
+    font-size: 28px;
+  }
+  .invite-title {
+    font-size: 40px;
+  }
+  .trainer-stage {
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+    gap: 18px;
+  }
+  .trainer-choice-btn {
+    padding: 18px 14px;
+  }
+
+  /* 3. Walkable Pixel-Art Map & Rooms — Side-by-Side Split Stage */
+  .town-screen:not(.hidden) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(300px, 30vw, 360px);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "map header"
+      "map dir"
+      "map footer";
+    gap: 12px 24px;
+    padding: 18px 32px;
+    align-items: stretch;
+    justify-content: center;
+  }
+
+  .sdv-map-shell {
+    grid-area: map;
+    align-self: center;
+    width: 100%;
+    justify-content: center;
+    padding-bottom: 16px;
+  }
+
+  .town-map-canvas {
+    width: min(100%, calc((100dvh - 108px) * 180 / 280), 520px);
+    height: auto;
+    max-height: none;
+    aspect-ratio: 180 / 280;
+  }
+
+  .town-header {
+    grid-area: header;
+  }
+
+  .town-desktop-directory {
+    grid-area: dir;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #fffdf7;
+    border: 3px solid #5c2c0e;
+    border-radius: 12px;
+    padding: 12px 14px;
+    box-shadow: inset 0 0 0 2px #e5b776, 0 4px 0 rgba(74, 37, 17, 0.25);
+    overflow-y: auto;
+    min-height: 0;
+  }
+
+  .desktop-dir-heading {
+    font-size: 14px;
+    font-weight: 700;
+    color: #7c2d12;
+    letter-spacing: 0.5px;
+  }
+
+  .desktop-dir-sub {
+    font-size: 13px;
+    font-weight: 700;
+    color: #451a03;
+  }
+
+  .desktop-dir-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 2px;
+  }
+
+  .desktop-landmark-btn {
+    font-family: inherit;
+    width: 100%;
+    background: #ffffff;
+    border: 2px solid #78350f;
+    border-radius: 9px;
+    padding: 8px 10px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #3f1f0a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 2px 0 rgba(92, 44, 14, 0.25);
+    transition: background 0.12s ease, transform 0.08s ease;
+  }
+  .desktop-landmark-btn:hover {
+    background: #fef9c3;
+    transform: translateY(-1px);
+  }
+
+  .dlb-sub {
+    font-size: 12.5px;
+    color: #78350f;
+  }
+  .dlb-accent {
+    color: #15803d;
+  }
+
+  .town-footer-bar {
+    grid-area: footer;
+  }
+
+  /* Museum & Poké Mart side-by-side split stage */
+  .museum-screen:not(.hidden),
+  .pokemart-screen:not(.hidden) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 18px 32px;
+  }
+
+  .museum-room {
+    width: min(calc(100vw - 420px), calc((100dvh - 88px) * 180 / 200), 680px);
+    height: auto;
+    aspect-ratio: 180 / 200;
+    flex: 0 0 auto;
+  }
+
+  .mart-room {
+    width: min(calc(100vw - 420px), calc((100dvh - 88px) * 144 / 160), 680px);
+    height: auto;
+    aspect-ratio: 144 / 160;
+    flex: 0 0 auto;
+  }
+
+  .museum-rpg-panel,
+  .mart-rpg-panel {
+    flex: 0 0 clamp(300px, 30vw, 370px);
+    width: clamp(300px, 30vw, 370px);
+    max-height: calc(100dvh - 88px);
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .desktop-walk-tip {
+    display: block;
+    font-size: 13px;
+    line-height: 1.35;
+    color: #475569;
+    background: rgba(241, 245, 249, 0.9);
+    border: 2px dashed #94a3b8;
+    border-radius: 9px;
+    padding: 8px 10px;
+  }
+  .museum-rpg-panel .desktop-walk-tip,
+  .town-desktop-directory .desktop-walk-tip {
+    background: #fef3c7;
+    border-color: #d99b4e;
+    color: #78350f;
+  }
+
+  .desktop-room-shortcuts {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .desktop-shortcut-btn {
+    font-size: 14.5px;
+    padding: 9px 12px;
+  }
+
+  /* Scale walking player sprites & room badges proportionally on desktop */
+  .overworld-player,
+  .museum-player,
+  .mart-player-stand {
+    transform: translate(-50%, -50%) scale(1.45);
+  }
+
+  .building-sign {
+    font-size: 12.5px;
+    padding: 2px 8px;
+  }
+  .building-sub {
+    font-size: 10.5px;
+  }
+  .lectern-tag,
+  .floor-pokedex-tag {
+    font-size: 13px;
+    padding: 2px 9px;
+  }
+  .mart-cashier-bubble {
+    font-size: 13.5px;
+    padding: 6px 10px;
+  }
+
+  /* 4. Battle Screen & Capture Screen (#page-prize-yes) */
+  .battle-screen:not(.hidden) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 20px 32px;
+  }
+
+  /* Calibrated Battle Arena dimensions preserve right: 50px; top: 38px Poké Ball & Berry throw arcs */
+  .battle-arena {
+    flex: 0 0 auto;
+    width: min(460px, calc(100vw - 440px));
+    height: min(430px, calc(100dvh - 96px));
+  }
+
+  .battle-controls {
+    flex: 0 0 clamp(340px, 34vw, 430px);
+    width: clamp(340px, 34vw, 430px);
+    height: min(430px, calc(100dvh - 96px));
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .battle-controls .trivia-drawer {
+    top: 6px;
+    bottom: 6px;
+    min-height: 0;
+    max-height: none;
+  }
+
+  #page-prize-yes {
+    align-items: center;
+    padding: 18px 32px;
+  }
+
+  #page-prize-yes .page-scroll {
+    width: 100%;
+    max-width: 940px;
+    display: grid;
+    grid-template-columns: 380px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+    align-content: center;
+    align-content: safe center;
+  }
+
+  #page-prize-yes .primary-town-btn {
+    max-width: 940px;
+  }
+
+  /* 5. Wide Content Pages, Pokédex, Library, Train Station, Card Album & RSVP */
+  .page-screen {
+    align-items: center;
+    padding: 18px 32px 22px;
+    gap: 12px;
+  }
+
+  .page-screen > .page-header,
+  .page-screen > .page-scroll,
+  .page-screen > .return-btn,
+  .page-screen > .primary-town-btn,
+  .page-screen > .town-footer-bar {
+    width: 100%;
+    max-width: 960px;
+  }
+
+  /* Library 2-column spread */
+  #screen-town-library .page-scroll {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-rows: max-content minmax(max-content, 1fr);
+    grid-template-areas:
+      "where faqs"
+      "ticket faqs";
+    gap: 16px;
+    align-items: start;
+    align-content: start;
+  }
+  .library-where-card {
+    grid-area: where;
+  }
+  .library-ticket-wrap {
+    grid-area: ticket;
+  }
+  .library-faqs-card {
+    grid-area: faqs;
+  }
+
+  /* Pokédex 2-column spread */
+  #screen-town-pokedex .page-scroll {
+    display: grid;
+    grid-template-columns: minmax(320px, 400px) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+    align-content: start;
+  }
+  .gallery-frame.is-landscape {
+    max-width: 356px;
+  }
+  .gallery-frame.is-portrait {
+    max-width: 276px;
+  }
+
+  /* Train Station & How to Get There 2-column spread */
+  #screen-town-station .page-scroll,
+  #page-how-to-get-there .page-scroll {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+    align-content: start;
+  }
+  #screen-town-station .page-scroll > .info-card:first-child,
+  #page-how-to-get-there .page-scroll > .info-card:first-child,
+  #screen-town-station .page-scroll > .info-card:nth-child(4),
+  #page-how-to-get-there .page-scroll > .info-card:nth-child(4) {
+    grid-column: 1 / -1;
+  }
+
+  /* Card Album 4-across showcase row */
+  #album-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  /* RSVP 2-column attending fields */
+  #page-rsvp > .page-header,
+  #page-rsvp #rsvp-form,
+  #page-rsvp > .return-btn {
+    max-width: 860px;
+  }
+  #attending-only-fields {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px !important;
+    align-items: start;
+  }
+  #attending-only-fields > .info-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  /* 6. Modals & Toast on Desktop */
+  .painting-modal,
+  .guestbook-modal,
+  .bulletin-modal {
+    top: 48px;
+    padding: 16px 24px;
+  }
+
+  .picto-card-modal {
+    max-width: 440px;
+  }
+
+  .bulletin-board-frame {
+    max-width: 780px;
+    height: 82%;
+  }
+
+  .bulletin-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 16px;
+  }
+
+  .bulletin-zoom-card {
+    max-width: 460px;
+  }
+
+  .painting-frame-card {
+    max-width: 400px;
+  }
+
+  .toast-banner {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: min(520px, calc(100vw - 32px));
+    padding: 10px 20px;
+  }
+}
+
+
 </style>
 </head>
 <body class="hide-labels">
   <main class="phone-frame" aria-label="iPhone 16 Wedding Invitation">
+    <header id="desktop-topbar" class="desktop-topbar" aria-label="Wedding navigation bar">
+      <div class="desktop-brand">JACQUELINE &amp; ANDREW · 06.18.27</div>
+      <nav id="desktop-nav" class="desktop-nav hidden" aria-label="Quick navigation">
+        <button class="desktop-nav-pill" type="button" data-nav-group="intro" data-desktop-nav="battle">Encounter</button>
+        <button class="desktop-nav-pill" type="button" data-nav-group="intro" data-desktop-nav="where-when">Where &amp; When</button>
+        <button class="desktop-nav-pill" type="button" data-nav-group="intro" data-desktop-nav="how-to-get-there">How to Get There</button>
+        <button class="desktop-nav-pill" type="button" data-nav-group="intro" data-desktop-nav="faqs">FAQs</button>
+        <button class="desktop-nav-pill" type="button" data-nav-group="intro" data-desktop-nav="rsvp-intro">RSVP</button>
+        <button class="desktop-nav-pill" type="button" data-nav-group="valley" data-desktop-nav="town-map">Wedding Valley</button>
+        <button class="desktop-nav-pill" type="button" data-nav-group="valley" data-desktop-nav="town-library">Library</button>
+        <button class="desktop-nav-pill" type="button" data-nav-group="valley" data-desktop-nav="town-station">Train Station</button>
+        <button class="desktop-nav-pill" type="button" data-nav-group="valley" data-desktop-nav="town-pokemart">Poké Mart</button>
+        <button class="desktop-nav-pill" type="button" data-nav-group="valley" data-desktop-nav="museum-interior">Museum</button>
+        <button class="desktop-nav-pill" type="button" data-nav-group="valley" data-desktop-nav="tall-grass">Tall Grass</button>
+        <button class="desktop-nav-pill" type="button" data-nav-group="valley" data-desktop-nav="town-album">Card Album</button>
+        <button class="desktop-nav-pill" type="button" data-nav-group="valley" data-desktop-nav="rsvp-valley">RSVP</button>
+      </nav>
+      <div class="desktop-topbar-spacer" aria-hidden="true"></div>
+    </header>
     <div class="phone-notch" aria-hidden="true"></div>
     <button id="music-toggle-btn" class="music-toggle-btn" type="button" aria-label="Mute music" aria-pressed="false" title="Toggle music">🔊</button>
     <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
@@ -1472,30 +2046,18 @@ body.hide-labels .asset-badge { display: none; }
         </div>
         <div class="trainer-choices">
           <button class="trainer-choice-btn" type="button" data-gender="boy">
-            <svg viewBox="0 0 80 88" width="76" height="84" role="img" aria-label="Boy trainer front placeholder">
-              <rect x="18" y="6" width="44" height="18" rx="6" fill="#dc2626" stroke="#111827" stroke-width="4"/>
-              <rect x="26" y="16" width="28" height="6" fill="#ffffff"/>
-              <rect x="22" y="24" width="36" height="24" rx="6" fill="#fde68a" stroke="#111827" stroke-width="4"/>
-              <rect x="30" y="33" width="5" height="6" fill="#111827"/>
-              <rect x="45" y="33" width="5" height="6" fill="#111827"/>
-              <rect x="18" y="48" width="44" height="34" rx="6" fill="#2563eb" stroke="#111827" stroke-width="4"/>
-            </svg>
+            <div class="trainer-choice-sprite">
+              <img class="trainer-overworld-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAATCAYAAACgADyUAAAC70lEQVR4nGWTX2jVdRjGP+/3+/ud4yrvY2znLD1HnK7jpVerNcs/q03TlhHZVmBRg82LCAq8iMopdGU6ahEmo6QlSLGCRpC4YjAwarU2Wijb1Hl00E1FO+d3vk8XJ+fC5+q9eD+8z8v7PsYqtdbVKkWFIAcOXBABwAJli/l24ard6o1uFQ/U1+qpfAOtTXm8CygYzhxSIABjP89SxvTdwhUDcLfAdCjzSNN9eAIKYAhURgiHaC7kuDuEFXcOoDmbUWeuERHjcBjCCAgwwAXD8OzJb6A5U6cV8Pu5eRzG+clfSSQCRsmnKPmYCiIxGJucIUaMX71ye0czCCbKrobzP12iYhH7z5xDBIaffpJIJeTTVICg/6yaR/3d2/nkt0usPfAmf8cRa557lVPP7OP0gU7u6XqNP1NpUs8e5uPZWY52b8dFCO/RyJFXFBOrMbtTS4uJisWSbl5f1tLiPyoWy1q6XlJjww6lDI28fUjmvAwgdk7thTwvP9FBz+A0FW9ABXCICBdKnDh4P+99OsJXUzMsh4pVbxKh0cM9eBdo3LqV2p0HuTb6Pl4J9+54iWtff8DU+EUIjoffOkFIZA4gJNjx4THKluaXiR/obNxIFJZxCuzbtIHJiYuULebk2QuEpOqyOtGb1tfv4fLcl+zd3MAL+9vBEhxGhYhTZz7ns6k56rNtzM9/QaJg7C5sVnH0Q+Uz7cpl9mqgdZtqDHmLFJvXXWY62dqiXPZxbcx2aPGbQe3eskWRyZia+JF3XyzQMzhNSiXeaXmItV2v4+T4Y+gNYlXAxPHnNzEzPokpqR6zvdCkmLQ8TgOt2zR9qEs3b/ylG8Vl/d7XrYGWB+Wdl7mU2gpNWp0oMuseVc+xIeXrH1PavJxFcuYVm1Mu06He/o+0Ltf2f6j6Q7GwGvUdOaveY6eroIvUd3RIvf3DclYjYAW022Ck9dldBGLmF0aoJCUD8H6N6up34WVcXjiHguyOoeZimYvusGNm1VCu0r+f/lZBoKqF6gAAAABJRU5ErkJggg==" alt="Boy trainer" width="70" height="95" />
+            </div>
             <span class="trainer-choice-label">BOY</span>
-            <div class="asset-badge">boy-front.png</div>
+            <div class="asset-badge">boy-overworld.png</div>
           </button>
           <button class="trainer-choice-btn" type="button" data-gender="girl">
-            <svg viewBox="0 0 80 88" width="76" height="84" role="img" aria-label="Girl trainer front placeholder">
-              <rect x="18" y="6" width="44" height="18" rx="6" fill="#ec4899" stroke="#111827" stroke-width="4"/>
-              <rect x="26" y="16" width="28" height="6" fill="#ffffff"/>
-              <rect x="14" y="26" width="8" height="24" rx="3" fill="#78350f" stroke="#111827" stroke-width="3"/>
-              <rect x="58" y="26" width="8" height="24" rx="3" fill="#78350f" stroke="#111827" stroke-width="3"/>
-              <rect x="22" y="24" width="36" height="24" rx="6" fill="#fde68a" stroke="#111827" stroke-width="4"/>
-              <rect x="30" y="33" width="5" height="6" fill="#111827"/>
-              <rect x="45" y="33" width="5" height="6" fill="#111827"/>
-              <rect x="18" y="48" width="44" height="34" rx="6" fill="#10b981" stroke="#111827" stroke-width="4"/>
-            </svg>
+            <div class="trainer-choice-sprite">
+              <img class="trainer-overworld-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAARCAYAAADtyJ2fAAACoklEQVR4nG2T32vVdRjHX8/z/Z7NwaCLbvobIoIu2s6OnnmaZ3NJoJeGBf2giwoKt9l3uUWghReRhDW1ReiN0A/QkW4TV+Fc66yCbM1VehM4b6TzQ1hhzO/38+7i+CPU5+q5eP94ePN+jP9NRz5RLjYcUDBAyAy5Y8GZn99r3D3F7hGdnPpF1UZQvZqqVktVr6ZqVFNdqwVNTy2puOEN3cLHt5YQMvL5R3EJc8MF3NYXha6HQXcMHWBj8S0lyXbiIFygm2BMBINggQDsHn2R7mLT1fNdO/X58VFic+YXLoCBeeDGgadJP9iOLMMsUKksEviHL4/vo/PxN+UWchgCc9qPvMrs3CXOP9vNfMde5jr3sPx8H2e/+4MHxwcJQRgiiv7FIjcVuhKGdu8gcqf94MtEBCJZ82YLYEbjlXHSELH/3WOc+2EfDPX2yaI2FdYP6NTUkhr1NTWqmeq1ZrLVeqpa7YZOTl7Q+g2J3GON9m+TYWi4txdIAZi93kkUdDNpR56RSTzRvogZZCHj/ZlvwdxkHinZXNLS4WGtVj6VWatWK2NarYwpZy36e+FDLR/aqdefLKsVZG5yBUhKG3nvzByxOVd+XSYpF3HFRHKGyyWuLK6ApRyY/pqXNpWRHMPRUM8mMtbx0dlJks39PLP1EUIwIoM1Bb6YWOKdmW8Y6OnGIth/eg7ANVDuUxy1qDO/S9Nj/XJHkcUyWuTeqnLfn8oXRhTHkQbLPcpZTnc6RU4XxxOVCgPadXRW1y++pjOHezXyyTl1Fd/WpUODMo/l3iTd1fZYpS0/8/FTn3H19PdkJh7a8hgvnHiOn2Y6SLO1e7+DpoxOTCxoavJHYTlhOZ2a+F2TX/2mKGrT/Um3a98mjx/Q5ZW/dHnlqszXybzlHtJ/1l5YVnpPmugAAAAASUVORK5CYII=" alt="Girl trainer" width="70" height="85" />
+            </div>
             <span class="trainer-choice-label">GIRL</span>
-            <div class="asset-badge">girl-front.png</div>
+            <div class="asset-badge">girl-overworld.png</div>
           </button>
         </div>
       </div>
@@ -1686,7 +2248,7 @@ body.hide-labels .asset-badge { display: none; }
 
     <section id="page-rsvp" class="screen page-screen hidden">
       <div class="page-header"><h2 class="page-title">✉️ RSVP</h2></div>
-      <form id="rsvp-form" class="page-scroll">
+      <form id="rsvp-form" class="page-scroll" novalidate>
         <div class="info-card">
           <h3>Will you be joining us?</h3>
           <p>Invitation for <strong id="rsvp-guest-name">Bob Smith</strong> (Individual Invite)</p>
@@ -1701,8 +2263,13 @@ body.hide-labels .asset-badge { display: none; }
             </label>
           </div>
           <p id="no-helper-note" style="display:none; color:#991b1b; font-weight:700; font-size:15px;">
-            You can skip the meal &amp; travel questions below—just scroll to the bottom and tap Submit!
+            You can enter your email below, skip the meal &amp; travel questions, and tap Submit at the bottom!
           </p>
+          <label class="field-label rsvp-email-field">
+            <span>Email for Confirmation <span style="color:#dc2626;">*</span></span>
+            <input id="rsvp-email" class="field-input" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required />
+            <span class="field-hint">We'll send a confirmation email with your RSVP details &amp; wedding info.</span>
+          </label>
         </div>
 
         <div id="attending-only-fields" class="attending-only" style="display:flex; flex-direction:column; gap:11px;">
@@ -1820,6 +2387,7 @@ body.hide-labels .asset-badge { display: none; }
           <div class="info-card">
             <h3>What's Next: Explore Wedding Valley</h3>
             <p>From here, visit the <strong>Library (Wedding Info)</strong>, step inside the <strong>Poké Mart</strong> for our gift registry, explore the <strong>Museum</strong> for Jacqueline &amp; Andrew's story &amp; guestbook, and jump into <strong>Tall Grass</strong> to collect more cards!</p>
+            <p id="rsvp-confirm-email-yes" class="rsvp-confirm-note hidden"></p>
           </div>
         </div>
       </div>
@@ -1840,6 +2408,7 @@ body.hide-labels .asset-badge { display: none; }
           </svg>
           <div class="asset-badge">ASSET: bulbasaur-vine-heart.png</div>
           <p><strong>Love you so much. Here, take a Pokémon card.</strong></p>
+          <p id="rsvp-confirm-email-no" class="rsvp-confirm-note hidden"></p>
         </div>
         <div class="prize-card-box decline-card">
           <div class="asset-badge">ASSET: cards/decline-card-01.png (600×840 • 5:7)</div>
@@ -1909,6 +2478,34 @@ body.hide-labels .asset-badge { display: none; }
         <div class="sdv-scroll-banner">Wedding Valley</div>
       </div>
 
+      <div class="town-desktop-directory" aria-label="Wedding Valley destinations">
+        <div class="desktop-dir-heading">EXPLORE WEDDING VALLEY</div>
+        <p class="desktop-dir-sub">Friday, June 18, 2027 · Grounds For Sculpture, NJ</p>
+        <div class="desktop-dir-list">
+          <button class="desktop-landmark-btn" type="button" data-desktop-building="town-library">
+            <span class="dlb-title">Library</span>
+            <span class="dlb-sub">Wedding Info &amp; FAQs →</span>
+          </button>
+          <button class="desktop-landmark-btn" type="button" data-desktop-building="town-station">
+            <span class="dlb-title">Train Station</span>
+            <span class="dlb-sub">How to Get There →</span>
+          </button>
+          <button class="desktop-landmark-btn" type="button" data-desktop-building="town-pokemart">
+            <span class="dlb-title">Poké Mart</span>
+            <span class="dlb-sub">Gift Registry →</span>
+          </button>
+          <button class="desktop-landmark-btn" type="button" data-desktop-building="museum-interior">
+            <span class="dlb-title">Museum</span>
+            <span class="dlb-sub">About Us &amp; Guestbook →</span>
+          </button>
+          <button class="desktop-landmark-btn" type="button" data-desktop-building="tall-grass">
+            <span class="dlb-title">Tall Grass</span>
+            <span class="dlb-sub dlb-accent">Trivia Minigame →</span>
+          </button>
+        </div>
+        <div class="desktop-walk-tip">Click anywhere on the map or use <strong>Arrow / WASD keys</strong> to walk around!</div>
+      </div>
+
       <div class="town-footer-bar">
         <button class="sdv-btn" type="button" data-go="town-album">🃏 Card Album</button>
         <button class="sdv-btn" type="button" data-go="rsvp">✎ Edit RSVP</button>
@@ -1919,7 +2516,7 @@ body.hide-labels .asset-badge { display: none; }
     <section id="screen-town-library" class="screen page-screen hidden">
       <div class="page-header"><h2 class="page-title">📚 LIBRARY<br /><span style="font-size:15px; font-weight:700; color:#475569;">(Wedding Info)</span></h2></div>
       <div class="page-scroll">
-        <details class="faq-item">
+        <details class="faq-item library-where-card">
           <summary style="align-items:flex-start;">
             <span style="display:flex; flex-direction:column; gap:3px;">
               <span style="font-size:17px; color:#1d4ed8; text-transform:uppercase;">Where &amp; When</span>
@@ -1937,7 +2534,7 @@ body.hide-labels .asset-badge { display: none; }
           </div>
         </details>
 
-        <div class="info-card" style="gap:8px;">
+        <div class="info-card library-faqs-card" style="gap:8px;">
           <h3>FAQs</h3>
           <details class="faq-item">
             <summary>What is the dress code?</summary>
@@ -1977,7 +2574,7 @@ body.hide-labels .asset-badge { display: none; }
           </details>
         </div>
 
-        <div class="ticket-cta-wrap">
+        <div class="ticket-cta-wrap library-ticket-wrap">
           <div class="ticket-cta-label">Need travel &amp; train info?</div>
           <button class="train-ticket-btn" type="button" data-go="town-station">
             <span class="ticket-main">
@@ -2078,6 +2675,10 @@ body.hide-labels .asset-badge { display: none; }
             "Welcome to the Poké Mart! Your presence on June 18 is the greatest gift. If you'd like to celebrate Jacqueline &amp; Andrew with a gift, tap my bubble above to visit our registry. The password is starfruit."
           </p>
         </div>
+        <div class="desktop-walk-tip">Walk around the shelves with <strong>Arrow / WASD keys</strong> or click any open floor tile!</div>
+        <div class="desktop-room-shortcuts">
+          <a id="mart-desktop-registry-link" class="registry-cta-btn desktop-shortcut-btn" href="https://www.myregistry.com/giftlist/jacquelineandandrew" target="_blank" rel="noopener noreferrer">Visit Our Registry ↗ (pw: starfruit)</a>
+        </div>
         <div class="mart-rpg-actions">
           <button id="copy-registry-btn" class="mini-btn" style="flex:1; justify-content:center;" type="button">Copy Link</button>
           <button class="return-btn" style="flex:1.4; padding:8px 10px;" type="button" data-go="town-map">← Wedding Valley</button>
@@ -2145,6 +2746,12 @@ body.hide-labels .asset-badge { display: none; }
             "Welcome to the Museum! Walk around, inspect the exhibits, and pick up the glowing Pokédex on the floor to browse Jacqueline &amp; Andrew's photos &amp; story!"
           </p>
         </div>
+        <div class="desktop-walk-tip">Click anywhere on the floor or use <strong>Arrow / WASD keys</strong> to walk around!</div>
+        <div class="desktop-room-shortcuts">
+          <button class="sdv-btn desktop-shortcut-btn" type="button" data-museum-action="pokedex">📖 Open Pokédex</button>
+          <button class="sdv-btn desktop-shortcut-btn" type="button" data-museum-action="pictochat">✏️ Sign GuestPictoChat</button>
+          <button class="sdv-btn desktop-shortcut-btn" type="button" data-museum-action="bulletin">📌 Bulletin Board</button>
+        </div>
         <button class="sdv-btn" type="button" data-go="town-map">← Exit to Wedding Valley</button>
       </div>
     </section>
@@ -2169,23 +2776,25 @@ body.hide-labels .asset-badge { display: none; }
           <p style="font-weight:700; color:#dc2626; font-size:15px;">♥♥♥♥♥♥♥♥♥♥ 10 / 10 HEARTS</p>
         </div>
 
-        <div class="info-card">
-          <h3>Pokédex Entry #0618</h3>
-          <p>
-            <strong>Type:</strong> Grass / Fairy<br />
-            <strong>First Encounter:</strong> Amherst College<br />
-            <strong>Held Item:</strong> Five-Leaf Clover<br />
-            <strong>Signature Move:</strong> Clover Grind (10000% crit rate)
-          </p>
-        </div>
-        <div class="info-card">
-          <h3>How We Met</h3>
-          <p>At Amherst College in 2019, Day 3 of freshman orientation, Jacqueline said hi to Andrew.</p>
-        </div>
-        <div class="info-card">
-          <h3>The Proposal</h3>
-          <p>In spring of 2025, Jacqueline made a late New Year's resolution to find a four-leaf clover in the wild, having never seen one in real life. They spent afternoons at parks crouched over clover beds, and over time actually collected a small handful. Andrew remarked that if four-leafs are this hard to find, five-leafs must be damn near impossible to.</p>
-          <p>Then one weekend in June, in Spy Pond Park in Arlington, Massachusetts, they were on their usual four-leaf clover grind when Andrew suddenly said, <em>"Oh? Wait... I think I found it."</em> He held up a little five-leaf clover with heart-shaped leaves, and then he said, <em>"I think I have to do this now,"</em> got on one knee, and pulled out a ring.</p>
+        <div class="pokedex-story-col">
+          <div class="info-card">
+            <h3>Pokédex Entry #0618</h3>
+            <p>
+              <strong>Type:</strong> Grass / Fairy<br />
+              <strong>First Encounter:</strong> Amherst College<br />
+              <strong>Held Item:</strong> Five-Leaf Clover<br />
+              <strong>Signature Move:</strong> Clover Grind (10000% crit rate)
+            </p>
+          </div>
+          <div class="info-card">
+            <h3>How We Met</h3>
+            <p>At Amherst College in 2019, Day 3 of freshman orientation, Jacqueline said hi to Andrew.</p>
+          </div>
+          <div class="info-card">
+            <h3>The Proposal</h3>
+            <p>In spring of 2025, Jacqueline made a late New Year's resolution to find a four-leaf clover in the wild, having never seen one in real life. They spent afternoons at parks crouched over clover beds, and over time actually collected a small handful. Andrew remarked that if four-leafs are this hard to find, five-leafs must be damn near impossible to.</p>
+            <p>Then one weekend in June, in Spy Pond Park in Arlington, Massachusetts, they were on their usual four-leaf clover grind when Andrew suddenly said, <em>"Oh? Wait... I think I found it."</em> He held up a little five-leaf clover with heart-shaped leaves, and then he said, <em>"I think I have to do this now,"</em> got on one knee, and pulled out a ring.</p>
+          </div>
         </div>
       </div>
       <div class="town-footer-bar">
@@ -2613,11 +3222,29 @@ window.WEDDING_CONFIG = {
   let rsvpReturnTarget = "battle";
   let collectedNames = new Set();
   let rsvpPokemonName = null;
+  let guestEmail = "";
+  let valleyUnlocked = false;
+  let activeScreenKey = "gate";
   let tallGrassVisits = 0;
   let firstTallGrassPokemonName = null;
   let timers = [];
   let guestbookClosing = false;
   let bulletinClosing = false;
+
+  const VALLEY_SCREENS = new Set([
+    "town-map",
+    "prize-yes",
+    "prize-no",
+    "town-library",
+    "town-station",
+    "town-pokemart",
+    "museum-interior",
+    "town-pokedex",
+    "town-album",
+  ]);
+  const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const autoClosingFaqs = new WeakSet();
+  const silentOpeningFaqs = new WeakSet();
 
   let bag = { ...baseSupplies };
   let battleMode = "intro";
@@ -2632,6 +3259,7 @@ window.WEDDING_CONFIG = {
 
   // Permanent per-unique-player progress (survives Name Gate revisits & page reloads!)
   const STORAGE_PREFIX = "wedding_valley_player_v1::";
+  const RSVP_BACKUP_PREFIX = "wedding_valley_rsvp_backup_v1::";
   const guestProgressMap = new Map();
 
   function getGuestKey(guest) {
@@ -2643,6 +3271,7 @@ window.WEDDING_CONFIG = {
     const snapshot = {
       collectedNames: Array.from(collectedNames),
       rsvpPokemonName,
+      guestEmail,
       tallGrassVisits,
       firstTallGrassPokemonName,
       selectedGender,
@@ -2664,6 +3293,9 @@ window.WEDDING_CONFIG = {
     if (data) {
       collectedNames = new Set(Array.isArray(data.collectedNames) ? data.collectedNames : []);
       rsvpPokemonName = data.rsvpPokemonName || null;
+      guestEmail = typeof data.guestEmail === "string" && data.guestEmail.trim()
+        ? data.guestEmail.trim()
+        : (guest && guest.email ? String(guest.email).trim() : "");
       tallGrassVisits = Number.isFinite(data.tallGrassVisits) ? data.tallGrassVisits : 0;
       firstTallGrassPokemonName = data.firstTallGrassPokemonName || null;
       selectedGender = data.selectedGender === "girl" ? "girl" : "boy";
@@ -2674,11 +3306,13 @@ window.WEDDING_CONFIG = {
     } else {
       collectedNames = new Set();
       rsvpPokemonName = null;
+      guestEmail = guest && guest.email ? String(guest.email).trim() : "";
       tallGrassVisits = 0;
       firstTallGrassPokemonName = null;
       nextTallGrassStartHp = 100;
       triviaSeenOrder = [];
     }
+    valleyUnlocked = Boolean(rsvpPokemonName);
   }
   function unlockCardForActiveGuest(pokemonName) {
     if (!pokemonName) return;
@@ -2804,7 +3438,9 @@ window.WEDDING_CONFIG = {
   const albumGridEl = document.getElementById("album-grid");
   const albumSummaryEl = document.getElementById("album-summary");
   const registryCtaLink = document.getElementById("registry-cta-link");
+  const martDesktopRegistryLink = document.getElementById("mart-desktop-registry-link");
   const copyRegistryBtn = document.getElementById("copy-registry-btn");
+  const desktopNav = document.getElementById("desktop-nav");
 
   const galleryFrame = document.getElementById("gallery-frame");
   const galleryViewport = document.getElementById("gallery-viewport");
@@ -2821,12 +3457,16 @@ window.WEDDING_CONFIG = {
   const noLabel = document.getElementById("rsvp-no-label");
   const attendingFields = document.getElementById("attending-only-fields");
   const noHelperNote = document.getElementById("no-helper-note");
+  const rsvpEmailInput = document.getElementById("rsvp-email");
+  const rsvpConfirmYesEl = document.getElementById("rsvp-confirm-email-yes");
+  const rsvpConfirmNoEl = document.getElementById("rsvp-confirm-email-no");
   const rsvpError = document.getElementById("rsvp-error");
   const rsvpForm = document.getElementById("rsvp-form");
   const rsvpReturnBtn = document.getElementById("rsvp-return-btn");
   const toastEl = document.getElementById("toast-banner");
 
   if (registryCtaLink && couple.registryUrl) registryCtaLink.href = couple.registryUrl;
+  if (martDesktopRegistryLink && couple.registryUrl) martDesktopRegistryLink.href = couple.registryUrl;
 
   const CLOSED_ENVELOPE_SVG = `<svg viewBox="0 0 220 156" width="212" height="150"><rect x="6" y="6" width="208" height="144" rx="4" fill="#fff1d6" stroke="#111827" stroke-width="8"/><polygon points="10,10 110,88 210,10" fill="#f7d9a8" stroke="#111827" stroke-width="6"/><line x1="10" y1="146" x2="82" y2="74" stroke="#d4b07d" stroke-width="6"/><line x1="210" y1="146" x2="138" y2="74" stroke="#d4b07d" stroke-width="6"/><rect x="92" y="68" width="14" height="14" fill="#d62828"/><rect x="114" y="68" width="14" height="14" fill="#d62828"/><rect x="86" y="76" width="48" height="14" fill="#d62828"/><rect x="94" y="90" width="32" height="12" fill="#d62828"/><rect x="102" y="102" width="16" height="10" fill="#d62828"/></svg>`;
   const OPEN_ENVELOPE_SVG = `<svg viewBox="0 0 220 206" width="212" height="198"><polygon points="10,74 110,10 210,74" fill="#e76f51" stroke="#9b2226" stroke-width="7"/><rect x="30" y="34" width="160" height="92" fill="#ffffff" stroke="#cbd5e1" stroke-width="5"/><rect x="52" y="54" width="116" height="8" fill="#94a3b8"/><rect x="68" y="72" width="84" height="8" fill="#cbd5e1"/><rect x="8" y="74" width="204" height="124" fill="#fff1d6" stroke="#9b2226" stroke-width="7"/><polygon points="10,76 110,144 210,76 210,196 10,196" fill="#fae2ba" stroke="#9b2226" stroke-width="5"/></svg>`;
@@ -3012,11 +3652,18 @@ window.WEDDING_CONFIG = {
       }
 
       if (activeTrackKey && pool[activeTrackKey]) {
-        const prevEl = pool[activeTrackKey];
-        fadeVolume(prevEl, 0, fadeMs, () => prevEl.pause());
+        const prevKey = activeTrackKey;
+        const prevEl = pool[prevKey];
+        fadeVolume(prevEl, 0, fadeMs, () => {
+          prevEl.pause();
+          if (activeTrackKey !== prevKey) {
+            try { prevEl.currentTime = 0; } catch (_) {}
+          }
+        });
       }
       activeTrackKey = nextKey;
       cancelFade(nextEl);
+      try { nextEl.currentTime = 0; } catch (_) {}
       nextEl.volume = 0;
       const p = nextEl.play();
       if (p && p.then) {
@@ -3116,6 +3763,9 @@ window.WEDDING_CONFIG = {
       target.id === "trivia-close-btn" ||
       target.id === "floor-pokedex-btn" ||
       target.hasAttribute("data-building") ||
+      target.hasAttribute("data-desktop-building") ||
+      target.hasAttribute("data-desktop-nav") ||
+      target.hasAttribute("data-museum-action") ||
       target.hasAttribute("data-gender") ||
       target.dataset.go === "town-map" ||
       target.dataset.go === "museum-interior" ||
@@ -3135,7 +3785,47 @@ window.WEDDING_CONFIG = {
     guestbookClosing = false;
     bulletinClosing = false;
   }
+
+  function updateDesktopNav(screenKey) {
+    document.querySelector(".phone-frame")?.setAttribute("data-screen", screenKey);
+    const navEl = desktopNav || document.getElementById("desktop-nav");
+    if (!navEl) return;
+
+    if (screenKey === "gate" || screenKey === "loading" || screenKey === "trainer") {
+      navEl.classList.add("hidden");
+      return;
+    }
+
+    navEl.classList.remove("hidden");
+    const activeGroup = valleyUnlocked ? "valley" : "intro";
+
+    let activeTarget = screenKey;
+    if (screenKey === "town-pokedex") {
+      activeTarget = "museum-interior";
+    } else if (screenKey === "battle") {
+      activeTarget = battleMode === "minigame" ? "tall-grass" : "battle";
+    } else if (screenKey === "rsvp") {
+      activeTarget = valleyUnlocked ? "rsvp-valley" : "rsvp-intro";
+    } else if (screenKey === "prize-yes" || screenKey === "prize-no") {
+      activeTarget = "rsvp-valley";
+    }
+
+    navEl.querySelectorAll("[data-desktop-nav]").forEach((btn) => {
+      const group = btn.dataset.navGroup || "";
+      const isVisible = group === activeGroup;
+      btn.classList.toggle("hidden", !isVisible);
+      const isActive = isVisible && btn.dataset.desktopNav === activeTarget;
+      btn.classList.toggle("active", isActive);
+      if (isActive) btn.setAttribute("aria-current", "page");
+      else btn.removeAttribute("aria-current");
+    });
+  }
+
   function showScreen(key) {
+    activeScreenKey = key;
+    if (VALLEY_SCREENS.has(key)) {
+      valleyUnlocked = true;
+    }
     guestbookClosing = false;
     bulletinClosing = false;
     if (guestbookModal && !guestbookModal.classList.contains("hidden")) {
@@ -3157,6 +3847,27 @@ window.WEDDING_CONFIG = {
     Object.entries(screens).forEach(([name, el]) => { if (el) el.classList.toggle("hidden", name !== key); });
     const scroller = screens[key]?.querySelector(".page-scroll");
     if (scroller) scroller.scrollTop = 0;
+
+    if (key === "town-library" && window.innerWidth >= 820) {
+      const whereCard = screens["town-library"]?.querySelector(".library-where-card")
+        || document.querySelector(".library-where-card");
+      if (whereCard && !whereCard.open) {
+        const group = whereCard.closest(".page-scroll");
+        if (group) {
+          group.querySelectorAll("details.faq-item[open]").forEach((other) => {
+            if (other !== whereCard) {
+              autoClosingFaqs.add(other);
+              other.open = false;
+            }
+          });
+        }
+        silentOpeningFaqs.add(whereCard);
+        whereCard.open = true;
+      }
+    }
+
+    updateDesktopNav(key);
+
     if (key === "town-map" || key === "museum-interior" || key === "town-pokemart") {
       if (key === "museum-interior") {
         mPlayerX = 50; mPlayerY = 78; mTargetX = null; mTargetY = null;
@@ -3436,11 +4147,93 @@ window.WEDDING_CONFIG = {
     }
   }
 
+  function loadSavedRsvpBackup(guest = activeGuest) {
+    try {
+      const raw = localStorage.getItem(RSVP_BACKUP_PREFIX + getGuestKey(guest));
+      return raw ? JSON.parse(raw) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function renderConfirmationEmailNotes(email) {
+    const clean = String(email || "").trim();
+    [rsvpConfirmYesEl, rsvpConfirmNoEl].forEach((el) => {
+      if (!el) return;
+      if (clean) {
+        el.textContent = "📧 Confirmation email sent to " + clean;
+        el.classList.remove("hidden");
+      } else {
+        el.textContent = "";
+        el.classList.add("hidden");
+      }
+    });
+  }
+
+  function restoreRsvpStateForActiveGuest() {
+    const backup = loadSavedRsvpBackup(activeGuest);
+    const resolvedEmail = (backup && typeof backup.email === "string" && backup.email.trim())
+      || (guestEmail && guestEmail.trim())
+      || (activeGuest && activeGuest.email ? String(activeGuest.email).trim() : "")
+      || "";
+    guestEmail = resolvedEmail;
+    if (rsvpEmailInput) rsvpEmailInput.value = resolvedEmail;
+
+    const mealEl = document.getElementById("rsvp-meal");
+    const dietaryEl = document.getElementById("rsvp-dietary");
+    const travelEl = document.getElementById("rsvp-travel-mode");
+    const trainShareBox = document.getElementById("rsvp-train-share-box");
+    const trainWindowEl = document.getElementById("rsvp-train-window");
+    const rideOptInEl = document.getElementById("rsvp-rideshare-optin");
+    const rideContactEl = document.getElementById("rsvp-rideshare-contact");
+    const songEl = document.getElementById("rsvp-song");
+    const noteEl = document.getElementById("rsvp-note");
+
+    if (backup && typeof backup === "object") {
+      const savedChoice = backup.attending === "Yes" ? "yes" : (backup.attending === "No" ? "no" : null);
+      syncRsvpChoice(savedChoice);
+      if (mealEl) mealEl.value = backup.meal || "";
+      if (dietaryEl) dietaryEl.value = backup.dietary || "";
+      if (travelEl) travelEl.value = backup.travelMode || "";
+      if (trainShareBox) trainShareBox.classList.toggle("hidden", (backup.travelMode || "") !== "train");
+      if (trainWindowEl && backup.trainWindow) trainWindowEl.value = backup.trainWindow;
+      if (rideOptInEl) rideOptInEl.checked = backup.rideshareOptIn === "Yes";
+      if (rideContactEl) rideContactEl.value = backup.rideshareContact || "";
+      if (songEl) songEl.value = backup.songRequest || "";
+      if (noteEl) noteEl.value = backup.note || "";
+      renderConfirmationEmailNotes(backup.email || resolvedEmail);
+    } else {
+      syncRsvpChoice(null);
+      if (mealEl) mealEl.value = "";
+      if (dietaryEl) dietaryEl.value = "";
+      if (travelEl) travelEl.value = "";
+      if (trainShareBox) trainShareBox.classList.add("hidden");
+      if (trainWindowEl) trainWindowEl.selectedIndex = 0;
+      if (rideOptInEl) rideOptInEl.checked = false;
+      if (rideContactEl) rideContactEl.value = "";
+      if (songEl) songEl.value = "";
+      if (noteEl) noteEl.value = "";
+      renderConfirmationEmailNotes("");
+    }
+  }
+
   function populateDynamicGuestData() {
     const upperName = activeGuest.firstName.toUpperCase();
     trainerPrompt.textContent = `Welcome, ${activeGuest.firstName}! Before your wedding adventure begins... Are you a boy or a girl?`;
     playerNameEl.textContent = upperName;
     if (rsvpGuestNameEl) rsvpGuestNameEl.textContent = activeGuest.fullName;
+
+    if (rsvpEmailInput && !rsvpEmailInput.value.trim()) {
+      const backup = loadSavedRsvpBackup(activeGuest);
+      const resolvedEmail = (backup && typeof backup.email === "string" && backup.email.trim())
+        || (guestEmail && guestEmail.trim())
+        || (activeGuest && activeGuest.email ? String(activeGuest.email).trim() : "")
+        || "";
+      if (resolvedEmail) {
+        guestEmail = resolvedEmail;
+        rsvpEmailInput.value = resolvedEmail;
+      }
+    }
 
     wildNameEl.textContent = currentPokemon.name;
     wildLevelEl.textContent = `Lv.${currentPokemon.level}`;
@@ -3482,6 +4275,7 @@ window.WEDDING_CONFIG = {
     if (rsvpReturnBtn) rsvpReturnBtn.textContent = "← Return to Battle";
     bag = { ...baseSupplies };
     loadGuestProgress(activeGuest);
+    valleyUnlocked = Boolean(rsvpPokemonName);
     if (rsvpPokemonName) {
       const savedPoke = findPokemonByName(rsvpPokemonName);
       if (savedPoke) currentPokemon = savedPoke;
@@ -3489,7 +4283,7 @@ window.WEDDING_CONFIG = {
     } else {
       pickNextWildPokemon("rsvp");
     }
-    syncRsvpChoice(null);
+    restoreRsvpStateForActiveGuest();
     gateInput.value = ""; gateError.textContent = "";
     populateDynamicGuestData();
     setDialogue(`A wild ${currentPokemon.name} appeared! What will ${activeGuest.firstName.toUpperCase()} do?`, false);
@@ -5176,6 +5970,7 @@ window.WEDDING_CONFIG = {
     } else {
       pickNextWildPokemon("rsvp");
     }
+    restoreRsvpStateForActiveGuest();
     populateDynamicGuestData(); resetEnvelopeScreen();
   }
   function openEnvelope() {
@@ -5301,6 +6096,67 @@ window.WEDDING_CONFIG = {
     showToast("Calendar invite (.ics) downloaded!");
   }
 
+  function isAlreadyOnDesktopNavTarget(nav) {
+    if (nav === "tall-grass") return activeScreenKey === "battle" && battleMode === "minigame";
+    if (nav === "rsvp-intro" || nav === "rsvp-valley") return activeScreenKey === "rsvp";
+    if (nav === "battle") return activeScreenKey === "battle" && battleMode === "intro";
+    return activeScreenKey === nav;
+  }
+
+  document.querySelectorAll("[data-desktop-nav]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const nav = btn.dataset.desktopNav;
+      if (!nav || isAlreadyOnDesktopNavTarget(nav)) return;
+      clearTimers();
+      battleBusy = false;
+      document.querySelectorAll(".move-btn").forEach((b) => {
+        b.disabled = false;
+        b.classList.remove("fx-blink");
+      });
+
+      if (nav === "tall-grass") {
+        playSfx("encounter");
+        playBlinkingEncounter(enterTallGrassBattleScreen);
+      } else if (nav === "rsvp-intro") {
+        playSfx("click");
+        battleMode = "intro";
+        rsvpReturnTarget = "battle";
+        if (rsvpReturnBtn) rsvpReturnBtn.textContent = "← Return to Battle";
+        showScreen("rsvp");
+      } else if (nav === "rsvp-valley") {
+        playSfx("click");
+        rsvpReturnTarget = "town-map";
+        if (rsvpReturnBtn) rsvpReturnBtn.textContent = "← Back to Wedding Valley";
+        playSoftFade(() => showScreen("rsvp"));
+      } else if (valleyUnlocked) {
+        playSfx(nav === "town-map" ? "exit" : "door");
+        playSoftFade(() => { updateAlbumUI(); showScreen(nav); });
+      } else {
+        playSfx("click");
+        if (nav === "battle") returnToBattleFrom("where-when");
+        else showScreen(nav);
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-desktop-building]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const building = btn.dataset.desktopBuilding;
+      if (!building) return;
+      const mapBtn = document.querySelector(`.map-building[data-building="${building}"]`);
+      if (mapBtn) activateTownBuilding(mapBtn);
+    });
+  });
+
+  document.querySelectorAll("[data-museum-action]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const action = btn.dataset.museumAction;
+      if (action === "pokedex") floorPokedexBtn?.click();
+      else if (action === "pictochat") lecternGuestbookBtn?.click();
+      else if (action === "bulletin") bulletinBoardBtn?.click();
+    });
+  });
+
   document.querySelectorAll("[data-building]").forEach((btn) => btn.addEventListener("click", () => activateTownBuilding(btn)));
   document.querySelectorAll("[data-return-from]").forEach((btn) => btn.addEventListener("click", () => returnToBattleFrom(btn.dataset.returnFrom)));
   document.querySelectorAll("[data-toast]").forEach((btn) => btn.addEventListener("click", () => showToast(btn.dataset.toast)));
@@ -5324,8 +6180,17 @@ window.WEDDING_CONFIG = {
     playSfx(rsvpNoCheck.checked ? "click" : "deselect");
     syncRsvpChoice(rsvpNoCheck.checked ? "no" : null);
   });
-  function collectRsvpPayload(choiceOverride) {
+  if (rsvpEmailInput) {
+    rsvpEmailInput.addEventListener("input", () => {
+      if (rsvpError) rsvpError.textContent = "";
+    });
+  }
+
+  function collectRsvpPayload(choiceOverride, emailOverride) {
     const isYes = (choiceOverride || rsvpChoice) === "yes";
+    const email = typeof emailOverride === "string"
+      ? emailOverride.trim()
+      : (rsvpEmailInput ? rsvpEmailInput.value.trim() : guestEmail);
     const mealEl = document.getElementById("rsvp-meal");
     const dietaryEl = document.getElementById("rsvp-dietary");
     const travelEl = document.getElementById("rsvp-travel-mode");
@@ -5340,6 +6205,7 @@ window.WEDDING_CONFIG = {
       guestName: activeGuest.fullName,
       firstName: activeGuest.firstName,
       lastName: activeGuest.lastName || "",
+      email,
       attending: isYes ? "Yes" : "No",
       meal: isYes && mealEl ? mealEl.value : "",
       dietary: isYes && dietaryEl ? dietaryEl.value.trim() : "",
@@ -5356,7 +6222,7 @@ window.WEDDING_CONFIG = {
 
   async function submitRsvpToGoogleSheet(payload) {
     try {
-      const key = "wedding_valley_rsvp_backup_v1::" + getGuestKey(activeGuest);
+      const key = RSVP_BACKUP_PREFIX + getGuestKey(activeGuest);
       localStorage.setItem(key, JSON.stringify(payload));
     } catch (_) {}
 
@@ -5383,27 +6249,47 @@ window.WEDDING_CONFIG = {
 
   rsvpForm.addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (!rsvpChoice) { playSfx("miss"); rsvpError.textContent = "Please check Yes or No above before submitting!"; return; }
+    if (!rsvpChoice) {
+      playSfx("miss");
+      rsvpError.textContent = "Please check Yes or No above before submitting!";
+      return;
+    }
+    const emailVal = (rsvpEmailInput ? rsvpEmailInput.value : "").trim();
+    if (!EMAIL_REGEX.test(emailVal)) {
+      playSfx("miss");
+      rsvpError.textContent = "Please enter a valid email address so we can send your confirmation!";
+      if (rsvpEmailInput) rsvpEmailInput.focus();
+      return;
+    }
+    rsvpError.textContent = "";
     const chosenChoice = rsvpChoice;
     if (rsvpPokemonName) {
       const savedPoke = findPokemonByName(rsvpPokemonName);
       if (savedPoke) currentPokemon = savedPoke;
     }
+    guestEmail = emailVal;
+    saveGuestProgress();
+
     playSfx("save");
     const submitBtn = rsvpForm.querySelector(".submit-rsvp-btn");
     const origText = submitBtn ? submitBtn.textContent : "SUBMIT RSVP";
     if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "SAVING RSVP..."; }
     rsvpYesCheck.disabled = true;
     rsvpNoCheck.disabled = true;
+    if (rsvpEmailInput) rsvpEmailInput.disabled = true;
 
-    const payload = collectRsvpPayload(chosenChoice);
+    const payload = collectRsvpPayload(chosenChoice, emailVal);
     const res = await submitRsvpToGoogleSheet(payload);
 
     if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = origText; }
     rsvpYesCheck.disabled = false;
     rsvpNoCheck.disabled = false;
-    if (res.mode === "sheet") showToast("RSVP recorded in Google Sheets!");
+    if (rsvpEmailInput) rsvpEmailInput.disabled = false;
+
+    renderConfirmationEmailNotes(emailVal);
+    if (res.mode === "sheet") showToast("RSVP saved! Confirmation emailed to " + emailVal);
     else if (res.mode === "sheet-error") showToast("Saved locally — check connection if needed.");
+    else showToast("RSVP saved! Confirmation recorded for " + emailVal);
 
     if (screens.rsvp && screens.rsvp.classList.contains("hidden")) return;
 
@@ -5415,7 +6301,6 @@ window.WEDDING_CONFIG = {
     }
   });
 
-  const autoClosingFaqs = new WeakSet();
   document.querySelectorAll(".page-scroll details.faq-item").forEach((det) => {
     det.addEventListener("toggle", () => {
       if (!det.open) {
@@ -5423,8 +6308,14 @@ window.WEDDING_CONFIG = {
         playSfx("deselect");
         return;
       }
-      playSfx("click");
-      const group = det.closest(".page-scroll");
+      const isSilentOpen = silentOpeningFaqs.has(det);
+      if (isSilentOpen) silentOpeningFaqs.delete(det);
+      else playSfx("click");
+      const isDesktopWide = window.innerWidth >= 820;
+      const inLibraryFaqs = isDesktopWide && det.closest(".library-faqs-card");
+      const isLibraryWhere = isDesktopWide && det.classList.contains("library-where-card");
+      if (isLibraryWhere) return;
+      const group = inLibraryFaqs || det.closest(".page-scroll");
       if (!group) return;
       group.querySelectorAll("details.faq-item[open]").forEach((other) => {
         if (other !== det) {
